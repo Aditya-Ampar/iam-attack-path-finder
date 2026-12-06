@@ -1,0 +1,35 @@
+# Terraform: never commit state or variable files (state can contain secrets)
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/*.tfvars
+!terraform/terraform.tfvars.example
+terraform/.terraform.lock.hcl.bak
+terraform/crash.log
+
+# Terraform outputs and raw exports hold real account details
+lab-manifest.json
+terraform/*.plan
+cloudtrail*.json
+!samples/cloudtrail_lab_events.json
+report.md
+
+# Real snapshots hold your real account data. Only sanitized ones go in samples/
+snapshot.json
+snapshot*.json
+!samples/*.json
+findings.json
+*.pem
+.env
+
+# Python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+
+# Generated viewer data
+viewer/graph.json
+viewer/graph-data.js
