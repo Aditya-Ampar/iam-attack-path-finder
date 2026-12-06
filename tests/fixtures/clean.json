@@ -1,0 +1,114 @@
+{
+  "UserDetailList": [
+    {
+      "UserName": "reader",
+      "UserId": "AIDAREADERXXXX",
+      "Arn": "arn:aws:iam::123456789012:user/reader",
+      "Path": "/",
+      "GroupList": [
+        "readers"
+      ],
+      "UserPolicyList": [],
+      "AttachedManagedPolicies": [],
+      "Tags": []
+    }
+  ],
+  "GroupDetailList": [
+    {
+      "GroupName": "readers",
+      "GroupId": "AGPAREADERSXXX",
+      "Arn": "arn:aws:iam::123456789012:group/readers",
+      "Path": "/",
+      "GroupPolicyList": [
+        {
+          "PolicyName": "r",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "s3:GetObject",
+                  "s3:ListBucket"
+                ],
+                "Resource": [
+                  "arn:aws:s3:::example-bucket",
+                  "arn:aws:s3:::example-bucket/*"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": []
+    }
+  ],
+  "RoleDetailList": [
+    {
+      "RoleName": "app",
+      "RoleId": "AROAAPPXXXXXXX",
+      "Arn": "arn:aws:iam::123456789012:role/app",
+      "Path": "/",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "ec2.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RolePolicyList": [
+        {
+          "PolicyName": "r",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "s3:GetObject",
+                "Resource": "arn:aws:s3:::example-bucket/*"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": [],
+      "InstanceProfileList": [
+        {
+          "InstanceProfileName": "app-profile",
+          "Arn": "arn:aws:iam::123456789012:instance-profile/app-profile"
+        }
+      ],
+      "Tags": []
+    }
+  ],
+  "Policies": [
+    {
+      "PolicyName": "AdministratorAccess",
+      "Arn": "arn:aws:iam::aws:policy/AdministratorAccess",
+      "DefaultVersionId": "v1",
+      "AttachmentCount": 1,
+      "IsAttachable": true,
+      "PolicyVersionList": [
+        {
+          "VersionId": "v1",
+          "IsDefaultVersion": true,
+          "Document": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "*",
+                "Resource": "*"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

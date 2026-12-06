@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IAM attack paths</title>
+<style>
+  :root {
+    --ground: #e6ebee;
+    --surface: #f8fafb;
+    --ink: #17222d;
+    --muted: #5a6877;
+    --line: #c3ccd4;
+    --user: #2f5d8a;
+    --role: #1e7b6c;
+    --group: #8793a0;
+    --danger: #b3261e;
+    --crit: #b3261e;
+    --high: #b8651b;
+    --med: #9a7a00;
+    --low: #5c7a8c;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--ground); color: var(--ink); font: 14px/1.45 var(--sans);
+    display: grid; grid-template-columns: 340px 1fr; grid-template-rows: auto 1fr;
+  }
+  header {
+    grid-column: 1 / -1; display: flex; align-items: baseline; gap: 24px; flex-wrap: wrap;
+    padding: 14px 20px; background: var(--surface); border-bottom: 1px solid var(--line);
+  }
+  header h1 { margin: 0; font: 600 20px/1.2 var(--serif); }
+  header p { margin: 0; color: var(--muted); }
+  header label { margin-left: auto; color: var(--muted); cursor: pointer; text-decoration: underline; }
+  header input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  header input:focus-visible + span { outline: 2px solid var(--user); outline-offset: 2px; }
+
+  #findings { overflow-y: auto; padding: 12px; background: var(--ground); border-right: 1px solid var(--line); }
+  #findings .empty { color: var(--muted); padding: 8px; }
+  .finding {
+    display: grid; grid-template-columns: 56px 1fr; gap: 10px; width: 100%; text-align: left; font: inherit; color: inherit;
+    background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--sev, var(--low));
+    border-radius: 3px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer;
+  }
+  .finding:hover { border-color: var(--ink); border-left-color: var(--sev, var(--low)); }
+  .finding[aria-pressed="true"] { background: #fff; box-shadow: 0 0 0 2px var(--ink); }
+  .finding:focus-visible { outline: 2px solid var(--user); outline-offset: 2px; }
+  .finding .score { font: 600 30px/1 var(--serif); color: var(--sev, var(--low)); align-self: center; }
+  .finding .who { font-weight: 600; word-break: break-all; }
+  .finding .chain { color: var(--muted); font-size: 12.5px; }
+
+  main { position: relative; min-width: 0; min-height: 0; }
+  #graph { width: 100%; height: 100%; display: block; }
+  .legend { position: absolute; left: 16px; bottom: 14px; display: flex; gap: 14px; color: var(--muted); font-size: 12.5px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend svg { width: 14px; height: 14px; }
+
+  /* graph */
+  .edge { stroke: #98a5b1; stroke-width: 1.4; fill: none; marker-end: url(#arrow); }
+  .edge.member { stroke-dasharray: 3 4; stroke-width: 1; marker-end: none; }
+  .edge.isadmin { stroke: #b9c3cc; }
+  .edge.assume { stroke: #6f8396; }
+  .edge.escalate { stroke: #44576a; stroke-width: 1.8; }
+  .edge.on { stroke: var(--danger); stroke-width: 3.2; marker-end: url(#arrow-on); stroke-dasharray: var(--len, 1000); stroke-dashoffset: var(--len, 1000); animation: draw .55s ease-out forwards; animation-delay: calc(var(--i, 0) * .32s); }
+  .edge.dim { opacity: .15; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .node { cursor: default; }
+  .node .shape { stroke: var(--surface); stroke-width: 2; }
+  .node.user .shape { fill: var(--user); }
+  .node.role .shape { fill: var(--role); }
+  .node.group .shape { fill: var(--surface); stroke: var(--group); stroke-width: 2; stroke-dasharray: 3 2; }
+  .node.admin-principal .shape { stroke: var(--danger); stroke-width: 3; }
+  .node.admin .shape { fill: var(--danger); stroke: none; }
+  .node text { font: 12px var(--sans); fill: var(--ink); paint-order: stroke; stroke: var(--ground); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+  .node.admin text { fill: #fff; stroke: none; font-weight: 600; letter-spacing: .04em; }
+  .node.dim { opacity: .22; }
+  .node.on text { font-weight: 600; }
+  .elabel { font: 600 11.5px var(--mono); fill: var(--danger); paint-order: stroke; stroke: var(--ground); stroke-width: 4px; text-anchor: middle; pointer-events: none; }
+
+  /* detail */
+  #detail {
+    position: absolute; top: 12px; right: 12px; bottom: 12px; width: min(380px, calc(100% - 24px)); overflow-y: auto;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 16px 18px; box-shadow: 0 6px 24px rgba(23, 34, 45, .14);
+  }
+  #detail[hidden] { display: none; }
+  #detail h2 { font: 600 17px/1.3 var(--serif); margin: 0 28px 4px 0; word-break: break-word; }
+  #detail h3 { font: 600 13.5px var(--sans); margin: 18px 0 6px; }
+  #detail ul, #detail ol { margin: 0; padding-left: 18px; }
+  #detail li { margin-bottom: 6px; }
+  #detail code { font: 12px var(--mono); word-break: break-all; }
+  #detail .big { font: 600 40px/1 var(--serif); }
+  #detail .sevline { display: flex; align-items: baseline; gap: 10px; margin: 8px 0; }
+  #detail dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0; }
+  #detail dt { font-weight: 600; }
+  #detail dd { margin: 0; color: var(--muted); }
+  #detail .formula { color: var(--muted); font: 12px var(--mono); margin-top: 6px; }
+  #detail .ev { color: var(--muted); font-size: 12.5px; }
+  #detail .flag { color: var(--high); }
+  #close { position: absolute; top: 8px; right: 8px; border: 0; background: none; font: 22px/1 var(--sans); cursor: pointer; color: var(--muted); padding: 4px 8px; }
+  #close:focus-visible, .alt:focus-visible { outline: 2px solid var(--user); outline-offset: 2px; }
+  .alt { display: block; width: 100%; text-align: left; background: none; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; margin-bottom: 6px; font: 12px var(--mono); color: var(--ink); cursor: pointer; word-break: break-all; }
+  .alt[aria-pressed="true"] { border-color: var(--ink); background: #fff; }
+  #error { padding: 24px; color: var(--danger); grid-column: 1 / -1; }
+
+  @media (max-width: 900px) {
+    body { grid-template-columns: 1fr; grid-template-rows: auto auto 70vh; }
+    #findings { max-height: 38vh; border-right: 0; border-bottom: 1px solid var(--line); }
+    #detail { top: auto; height: 60%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .edge.on { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>IAM attack paths</h1>
+  <p id="summary">Loading…</p>
+  <label><input type="file" id="file" accept="application/json,.json"><span>Open a graph.json</span></label>
+</header>
+<aside id="findings" aria-label="Findings"></aside>
+<main>
+  <svg id="graph" viewBox="0 0 1100 700" preserveAspectRatio="xMidYMid meet" role="img" aria-label="IAM graph"></svg>
+  <div class="legend" aria-hidden="true">
+    <span><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="#2f5d8a"/></svg>user</span>
+    <span><svg viewBox="0 0 14 14"><rect x="1" y="1" width="12" height="12" rx="3" fill="#1e7b6c"/></svg>role</span>
+    <span><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5" fill="none" stroke="#8793a0" stroke-width="2" stroke-dasharray="3 2"/></svg>group</span>
+    <span><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" fill="#fff" stroke="#b3261e" stroke-width="2.5"/></svg>already admin</span>
+  </div>
+  <section id="detail" hidden aria-live="polite"></section>
+</main>
+
+<script src="graph-data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  var W = 1100, H = 700;
+  var SEV = { Critical: "var(--crit)", High: "var(--high)", Medium: "var(--med)", Low: "var(--low)" };
+  var state = { data: null, finding: null, pathIdx: -1, sim: null };
+
+  // Build DOM with textContent only: names and ARNs come from a snapshot we do not control.
+  function h(tag, props) {
+    var el = document.createElement(tag);
+    Object.keys(props || {}).forEach(function (k) {
+      var v = props[k];
+      if (v === false || v == null) return;
+      if (k === "class") el.className = v;
+      else if (k.indexOf("on") === 0) el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? "" : v);
+    });
+    for (var i = 2; i < arguments.length; i++) append(el, arguments[i]);
+    return el;
+  }
+  function append(el, kid) {
+    if (kid == null || kid === false) return;
+    if (Array.isArray(kid)) { kid.forEach(function (k) { append(el, k); }); return; }
+    el.appendChild(kid && kid.nodeType ? kid : document.createTextNode(String(kid)));
+  }
+  function short(id) { return id.replace(/^(user|role|group):/, ""); }
+  function chain(path) { return path.map(short).join(" → "); }
+
+  // ---------- data loading
+  function load() {
+    if (window.GRAPH_DATA) return Promise.resolve(window.GRAPH_DATA);
+    return fetch("graph.json").then(function (r) {
+      if (!r.ok) throw new Error("graph.json not found (HTTP " + r.status + ")");
+      return r.json();
+    });
+  }
+  function fail(msg) {
+    document.getElementById("summary").textContent = "";
+    var e = h("div", { id: "error" }, msg,
+      " Run 'iamfinder graph snapshot.json --out viewer/graph.json', then reload, or use “Open a graph.json” above.");
+    document.body.appendChild(e);
+  }
+
+  // ---------- findings list + header
+  function renderHeader(d) {
+    var s = d.report.summary;
+    document.getElementById("summary").textContent =
+      "Account " + d.report.account_id + ": " + s.principals_with_paths + " of " + (s.users + s.roles) +
+      " users and roles can reach admin.";
+  }
+  function renderList(d) {
+    var box = document.getElementById("findings");
+    box.textContent = "";
+    if (!d.report.findings.length) {
+      box.appendChild(h("p", { class: "empty" }, "No escalation paths found in this snapshot."));
+      return;
+    }
+    d.report.findings.forEach(function (f) {
+      var b = h("button", { class: "finding", type: "button", "aria-pressed": "false", "data-id": f.id,
+          style: "--sev:" + (SEV[f.severity] || SEV.Low), onclick: function () { select(f, -1); } },
+        h("span", { class: "score" }, f.score.toFixed(1)),
+        h("span", {}, h("span", { class: "who" }, short(f.principal)), h("br"),
+          h("span", { class: "chain" }, f.severity + ", " + chain(f.path))));
+      box.appendChild(b);
+    });
+  }
+
+  // ---------- graph
+  function layers(d) {
+    var rev = {};
+    d.edges.forEach(function (e) {
+      if (e.kinds.every(function (k) { return k === "MEMBER_OF"; })) return;
+      (rev[e.target] = rev[e.target] || []).push(e.source);
+    });
+    var dist = {}; dist[d.admin_node] = 0;
+    var q = [d.admin_node];
+    while (q.length) {
+      var n = q.shift();
+      (rev[n] || []).forEach(function (s) { if (!(s in dist)) { dist[s] = dist[n] + 1; q.push(s); } });
+    }
+    return dist;
+  }
+  function radius(n) { return n.kind === "admin" ? 18 : n.kind === "group" ? 11 : 12; }
+  function edgeClass(e) {
+    if (e.kinds.indexOf("ESCALATES_TO") >= 0) return "edge escalate";
+    if (e.kinds.indexOf("CAN_ASSUME") >= 0) return "edge assume";
+    if (e.kinds.indexOf("IS_ADMIN") >= 0) return "edge isadmin";
+    return "edge member";
+  }
+
+  var gEdges, gLabels, gNodes, edgeSel, nodeSel, labelSel;
+
+  function draw(d) {
+    if (state.sim) state.sim.stop();
+    var svg = d3.select("#graph");
+    svg.selectAll("*").remove();
+    var defs = svg.append("defs");
+    [["arrow", "#98a5b1"], ["arrow-on", "#b3261e"]].forEach(function (m) {
+      defs.append("marker").attr("id", m[0]).attr("viewBox", "0 0 10 10").attr("refX", 9).attr("refY", 5)
+        .attr("markerWidth", 7).attr("markerHeight", 7).attr("orient", "auto")
+        .append("path").attr("d", "M0,0 L10,5 L0,10 z").attr("fill", m[1]);
+    });
+
+    var dist = layers(d);
+    var maxD = 0;
+    Object.keys(dist).forEach(function (k) { maxD = Math.max(maxD, dist[k]); });
+    var step = (W - 200) / (maxD + 1);
+    function colX(n) {
+      var layer = n.id in dist ? dist[n.id] : maxD + 1;  // nodes with no path go in the far-left column
+      return W - 90 - layer * step;
+    }
+
+    var nodes = d.nodes.map(function (n) { return Object.assign({}, n); });
+    var byId = {}; nodes.forEach(function (n) { byId[n.id] = n; });
+    var adminNode = byId[d.admin_node];
+    if (adminNode) { adminNode.fx = W - 70; adminNode.fy = H / 2; }
+    var links = d.edges.map(function (e) { return Object.assign({}, e, { source: e.source, target: e.target }); });
+
+    gEdges = svg.append("g");
+    gNodes = svg.append("g");
+    gLabels = svg.append("g");
+
+    edgeSel = gEdges.selectAll("path").data(links).enter().append("path")
+      .attr("class", edgeClass);
+
+    nodeSel = gNodes.selectAll("g").data(nodes).enter().append("g")
+      .attr("class", function (n) { return "node " + n.kind + (n.admin ? " admin-principal" : ""); });
+    nodeSel.each(function (n) {
+      var g = d3.select(this);
+      if (n.kind === "admin") g.append("rect").attr("class", "shape").attr("x", -14).attr("y", -110).attr("width", 28).attr("height", 220).attr("rx", 3);
+      else if (n.kind === "role") g.append("rect").attr("class", "shape").attr("x", -11).attr("y", -11).attr("width", 22).attr("height", 22).attr("rx", 5);
+      else g.append("circle").attr("class", "shape").attr("r", radius(n));
+      if (n.kind === "admin") g.append("text").attr("text-anchor", "middle").attr("transform", "rotate(-90)").attr("dy", 5).text("ADMIN");
+      else g.append("text").attr("x", 17).attr("dy", 4).text(n.label);
+      g.append("title").text(n.arn || n.id);
+    });
+    labelSel = gLabels.selectAll("text");
+
+    state.sim = d3.forceSimulation(nodes)
+      .force("link", d3.forceLink(links).id(function (n) { return n.id; }).distance(90).strength(0.04))
+      .force("x", d3.forceX(colX).strength(0.9))
+      .force("y", d3.forceY(H / 2).strength(0.07))
+      .force("charge", d3.forceManyBody().strength(-280))
+      .force("collide", d3.forceCollide(34))
+      .on("tick", tick);
+
+    function tick() {
+      nodes.forEach(function (n) {
+        if (n.kind === "admin") return;
+        n.x = Math.max(30, Math.min(W - 110, n.x));
+        n.y = Math.max(30, Math.min(H - 30, n.y));
+      });
+      edgeSel.each(function (e) {
+        var dx = e.target.x - e.source.x, dy = e.target.y - e.source.y;
+        var len = Math.sqrt(dx * dx + dy * dy) || 1;
+        var ts = e.target.kind === "admin" ? 16 : radius(e.target) + 3;
+        var ss = e.source.kind === "admin" ? 16 : radius(e.source) + 1;
+        var x1 = e.source.x + dx / len * ss, y1 = e.source.y + dy / len * ss;
+        var x2 = e.target.x - dx / len * ts, y2 = e.target.y - dy / len * ts;
+        var d = "M" + x1 + "," + y1 + "L" + x2 + "," + y2;
+        if (e.kinds.every(function (k) { return k === "MEMBER_OF"; })) {
+          // Bend membership lines sideways (to the left) so they do not pass behind nodes stacked in the same column.
+          var nx = -dy / len, ny = dx / len, bend = 60;
+          var cx = (x1 + x2) / 2 + nx * bend, cy = (y1 + y2) / 2 + ny * bend;
+          var cx2 = (x1 + x2) / 2 - nx * bend, cy2 = (y1 + y2) / 2 - ny * bend;
+          if (cx2 < cx) { cx = cx2; cy = cy2; }
+          d = "M" + x1 + "," + y1 + "Q" + cx + "," + cy + " " + x2 + "," + y2;
+        }
+        d3.select(this).attr("d", d);
+      });
+      nodeSel.attr("transform", function (n) { return "translate(" + n.x + "," + n.y + ")"; });
+      gLabels.selectAll("text")
+        .attr("x", function (e) { return (e.source.x + e.target.x) / 2; })
+        .attr("y", function (e) { return (e.source.y + e.target.y) / 2 - 8; });
+    }
+    state.links = links;
+    applyHighlight();
+  }
+
+  function pathFor(f, idx) { return idx < 0 ? f.path : f.alternatives[idx].path; }
+
+  function applyHighlight() {
+    if (!edgeSel) return;
+    var f = state.finding;
+    var path = f ? pathFor(f, state.pathIdx) : null;
+    var onEdges = {}, onNodes = {};
+    if (path) {
+      path.forEach(function (id, i) { onNodes[id] = true; if (i < path.length - 1) onEdges[id + "|" + path[i + 1]] = i; });
+    }
+    function key(e) { return e.source.id + "|" + e.target.id; }
+    edgeSel.classed("on", false);
+    void document.getElementById("graph").getBoundingClientRect();  // restart the draw animation
+    edgeSel.each(function (e) {
+      if (key(e) in onEdges) this.style.setProperty("--len", String(Math.ceil(this.getTotalLength()) || 1000));
+    });
+    edgeSel
+      .classed("on", function (e) { return key(e) in onEdges; })
+      .classed("dim", function (e) { return !!path && !(key(e) in onEdges); })
+      .style("--i", function (e) { return key(e) in onEdges ? onEdges[key(e)] : 0; });
+    nodeSel
+      .classed("on", function (n) { return !!onNodes[n.id]; })
+      .classed("dim", function (n) { return !!path && !onNodes[n.id]; });
+
+    var labelData = state.links.filter(function (e) { return key(e) in onEdges; }).map(function (e) {
+      return { source: e.source, target: e.target, text: e.techniques.join(" ") };
+    });
+    gLabels.selectAll("text").remove();
+    gLabels.selectAll("text").data(labelData).enter().append("text").attr("class", "elabel")
+      .text(function (e) { return e.text; })
+      .attr("x", function (e) { return (e.source.x + e.target.x) / 2; })
+      .attr("y", function (e) { return (e.source.y + e.target.y) / 2 - 8; });
+  }
+
+  // ---------- selection + detail panel
+  function select(f, idx) {
+    state.finding = f; state.pathIdx = idx;
+    Array.prototype.forEach.call(document.querySelectorAll(".finding"), function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-id") === f.id));
+    });
+    renderDetail(f, idx);
+    applyHighlight();
+  }
+  function clearSelection() {
+    state.finding = null; state.pathIdx = -1;
+    document.getElementById("detail").hidden = true;
+    Array.prototype.forEach.call(document.querySelectorAll(".finding"), function (b) { b.setAttribute("aria-pressed", "false"); });
+    applyHighlight();
+  }
+
+  function renderDetail(f, idx) {
+    var box = document.getElementById("detail");
+    var p = idx < 0 ? f : f.alternatives[idx];
+    box.textContent = "";
+    box.hidden = false;
+    var b = p.breakdown;
+    box.appendChild(h("button", { id: "close", type: "button", "aria-label": "Close details", onclick: clearSelection }, "×"));
+    box.appendChild(h("h2", {}, chain(p.path)));
+    box.appendChild(h("div", { class: "sevline", style: "color:" + (SEV[p.severity] || SEV.Low) },
+      h("span", { class: "big" }, p.score.toFixed(1)), h("span", {}, p.severity)));
+    box.appendChild(h("dl", {},
+      ["impact", "ease", "exposure"].map(function (k) {
+        return [h("dt", {}, k + " " + b[k].value), h("dd", {}, "× " + b[k].weight + ", " + b[k].why)];
+      })));
+    box.appendChild(h("p", { class: "formula" }, p.formula));
+
+    box.appendChild(h("h3", {}, "Steps"));
+    box.appendChild(h("ol", {}, p.steps.map(function (s) {
+      return h("li", {},
+        h("strong", {}, short(s.from) + " → " + short(s.to)), h("br"),
+        (s.technique_id ? s.technique_id + " " : "") + s.technique,
+        s.conditional ? h("span", { class: "flag" }, " (conditional: a Condition was not evaluated)") : null,
+        s.note ? h("div", { class: "ev" }, s.note) : null,
+        s.evidence.length ? h("div", { class: "ev" }, "Evidence: " + s.evidence.join("; ")) : null);
+    })));
+
+    if (idx < 0) {
+      box.appendChild(h("h3", {}, "How to fix it"));
+      box.appendChild(h("ul", {}, f.remediation.map(function (r) { return h("li", {}, h("strong", {}, r.technique_id + " "), r.text); })));
+      box.appendChild(h("h3", {}, "What CloudTrail shows"));
+      box.appendChild(h("ul", {}, f.cloudtrail.map(function (c) {
+        return h("li", {}, c.events.map(function (e) { return [h("code", {}, e), " "]; }), h("div", { class: "ev" }, c.notes));
+      })));
+      box.appendChild(h("h3", {}, "MITRE ATT&CK"));
+      box.appendChild(h("p", {}, f.attack.join(", ")));
+    }
+
+    if (f.alternatives.length) {
+      box.appendChild(h("h3", {}, idx < 0 ? "Other paths" : "Paths for " + short(f.principal)));
+      if (idx >= 0) box.appendChild(altButton(f, -1));
+      f.alternatives.forEach(function (a, i) { box.appendChild(altButton(f, i)); });
+    }
+    box.scrollTop = 0;
+  }
+  function altButton(f, i) {
+    var a = i < 0 ? f : f.alternatives[i];
+    return h("button", { class: "alt", type: "button", "aria-pressed": String(state.pathIdx === i),
+      onclick: function () { select(f, i); } }, a.score.toFixed(1) + "  " + chain(a.path));
+  }
+
+  // ---------- boot
+  function show(d) {
+    state.data = d;
+    renderHeader(d);
+    renderList(d);
+    document.getElementById("detail").hidden = true;
+    draw(d);
+  }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") clearSelection(); });
+  document.getElementById("file").addEventListener("change", function (e) {
+    var file = e.target.files[0];
+    if (!file) return;
+    file.text().then(function (t) { show(JSON.parse(t)); }).catch(function (err) { fail("Could not read that file: " + err.message + "."); });
+  });
+  if (typeof d3 === "undefined") {
+    fail("D3 could not be loaded from cdnjs.cloudflare.com (are you offline?).");
+  } else {
+    load().then(show).catch(function (err) { fail(err.message + "."); });
+  }
+})();
+</script>
+</body>
+</html>

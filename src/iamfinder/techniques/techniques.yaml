@@ -1,0 +1,127 @@
+# Technique catalog. One entry per escalation technique.
+# Based on public IAM privilege-escalation research (e.g. Rhino Security Labs).
+# Verify each entry against current AWS docs and attack.mitre.org before relying on it.
+#
+# id            stable id, used in findings and the viewer
+# requires      IAM actions the principal needs (all of them)
+# attack        MITRE ATT&CK technique id(s)
+# severity      1-10, how bad the technique is on its own (used to pick the headline when
+#               several techniques connect the same two nodes)
+# remediation   what to change
+# cloudtrail    events ("eventSource:eventName") that show it happening
+# notes         what to look at inside those events
+
+- id: IAM-001
+  name: CreatePolicyVersion
+  requires: ["iam:CreatePolicyVersion"]
+  attack: [T1098]  # Account Manipulation
+  severity: 9
+  remediation: >-
+    Remove iam:CreatePolicyVersion from non-admin principals. Scope Resource to specific
+    policy ARNs that the principal is not itself attached to. Add a permission boundary or
+    SCP that denies iam:CreatePolicyVersion except for a break-glass admin role.
+  cloudtrail: ["iam.amazonaws.com:CreatePolicyVersion"]
+  notes: >-
+    Check requestParameters.setAsDefault=true and that the caller is not an approved admin. The attacker's
+    policyDocument is a JSON string granting Action * on Resource *. Terraform restoring a policy produces
+    an otherwise identical event, so compare policyDocument and userAgent.
+
+- id: IAM-002
+  name: PassRole + RunInstances
+  requires: ["iam:PassRole", "ec2:RunInstances"]
+  attack: [T1578.002, T1552.005]  # Create Cloud Instance; Cloud Instance Metadata API
+  severity: 8
+  launches: true
+  remediation: >-
+    Restrict iam:PassRole to the exact role ARNs the principal legitimately needs and add
+    the iam:PassedToService condition. Never leave an admin-capable role behind an
+    instance profile that a non-admin can pass. Require IMDSv2.
+  cloudtrail: ["ec2.amazonaws.com:RunInstances"]
+  notes: >-
+    PassRole is not logged as its own event. Look for requestParameters.iamInstanceProfile
+    in RunInstances, then credential use from the new instance.
+
+- id: IAM-003
+  name: Attach managed policy (User/Role/Group)
+  requires: ["iam:Attach{User,Role,Group}Policy"]
+  attack: [T1098.003]  # Additional Cloud Roles
+  severity: 9
+  remediation: >-
+    Remove iam:Attach*Policy from non-admin principals, or restrict it with an
+    iam:PolicyARN condition to a fixed allow-list. Use a permission boundary so attached
+    policies cannot exceed it.
+  cloudtrail:
+    - "iam.amazonaws.com:AttachUserPolicy"
+    - "iam.amazonaws.com:AttachRolePolicy"
+    - "iam.amazonaws.com:AttachGroupPolicy"
+  notes: "Alert on requestParameters.policyArn ending in /AdministratorAccess."
+
+- id: IAM-004
+  name: sts:AssumeRole chain
+  requires: ["sts:AssumeRole"]
+  attack: [T1078.004]  # Valid Accounts: Cloud Accounts
+  severity: 6
+  remediation: >-
+    Tighten each role's trust policy to the specific principals that need it. Remove
+    sts:AssumeRole on * from identity policies. Add conditions (MFA, source identity,
+    external id). Break chains that end at an admin role.
+  cloudtrail: ["sts.amazonaws.com:AssumeRole"]
+  notes: >-
+    A role-to-role call has userIdentity.type AssumedRole. sessionContext.sessionIssuer names the role the
+    caller is already in; to find who got that session, match userIdentity.accessKeyId to
+    responseElements.credentials.accessKeyId of the earlier AssumeRole. Role-to-role assumptions that never
+    happened before stand out.
+
+- id: IAM-005
+  name: UpdateAssumeRolePolicy
+  requires: ["iam:UpdateAssumeRolePolicy"]
+  attack: [T1098, T1078.004]
+  severity: 9
+  remediation: >-
+    Remove iam:UpdateAssumeRolePolicy from non-admin principals. Scope Resource to roles
+    that are not privileged. Alert on any change to the trust policy of an admin role.
+  cloudtrail: ["iam.amazonaws.com:UpdateAssumeRolePolicy"]
+  notes: >-
+    Usually followed shortly by sts:AssumeRole on the same role. The new trust policy is in
+    requestParameters.policyDocument. Same-account trust that names the caller's ARN needs
+    no sts:AssumeRole in the identity policy, so only UpdateAssumeRolePolicy is required.
+
+- id: IAM-006
+  name: CreateAccessKey on another user
+  requires: ["iam:CreateAccessKey"]
+  attack: [T1098.001]  # Additional Cloud Credentials
+  severity: 8
+  remediation: >-
+    Restrict iam:CreateAccessKey to the caller's own user with the
+    arn:aws:iam::*:user/${aws:username} resource pattern. Remove it from non-admins. Prefer
+    roles and short-lived credentials over IAM user access keys.
+  cloudtrail: ["iam.amazonaws.com:CreateAccessKey"]
+  notes: "Caller (userIdentity) is not the target user (requestParameters.userName)."
+
+# Stretch techniques
+- id: IAM-007
+  name: AddUserToGroup
+  requires: ["iam:AddUserToGroup"]
+  attack: [T1098]
+  severity: 9
+  remediation: >-
+    Remove iam:AddUserToGroup from non-admin principals or scope Resource to
+    non-privileged groups. Do not attach admin policies to groups a non-admin can modify.
+  cloudtrail: ["iam.amazonaws.com:AddUserToGroup"]
+  notes: "Check requestParameters.groupName against your privileged groups."
+
+- id: IAM-008
+  name: PassRole + Lambda CreateFunction + Invoke
+  requires: ["iam:PassRole", "lambda:CreateFunction", "lambda:InvokeFunction"]
+  attack: [T1648]  # Serverless Execution
+  severity: 8
+  launches: true
+  remediation: >-
+    Restrict iam:PassRole to specific role ARNs with iam:PassedToService=lambda.amazonaws.com.
+    Do not let non-admins create functions that can run with privileged roles.
+  cloudtrail:
+    - "lambda.amazonaws.com:CreateFunction20150331"
+    - "lambda.amazonaws.com:Invoke"
+  notes: >-
+    requestParameters.role in CreateFunction names the passed role. Invoke is a data event
+    and only appears if Lambda data events are enabled.
