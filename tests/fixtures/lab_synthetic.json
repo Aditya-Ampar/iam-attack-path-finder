@@ -1,0 +1,433 @@
+{
+  "UserDetailList": [
+    {
+      "UserName": "dev-user",
+      "UserId": "AIDADEV-USERXX",
+      "Arn": "arn:aws:iam::123456789012:user/dev-user",
+      "Path": "/",
+      "GroupList": [],
+      "UserPolicyList": [],
+      "AttachedManagedPolicies": [
+        {
+          "PolicyName": "dev-user-policy",
+          "PolicyArn": "arn:aws:iam::123456789012:policy/dev-user-policy"
+        }
+      ],
+      "Tags": []
+    },
+    {
+      "UserName": "clean-reader",
+      "UserId": "AIDACLEAN-READ",
+      "Arn": "arn:aws:iam::123456789012:user/clean-reader",
+      "Path": "/",
+      "GroupList": [
+        "chat-readers"
+      ],
+      "UserPolicyList": [],
+      "AttachedManagedPolicies": [],
+      "Tags": []
+    },
+    {
+      "UserName": "iamfinder-collector",
+      "UserId": "AIDAIAMFINDER-",
+      "Arn": "arn:aws:iam::123456789012:user/iamfinder-collector",
+      "Path": "/",
+      "GroupList": [],
+      "UserPolicyList": [
+        {
+          "PolicyName": "collector-read",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "iam:GetAccountAuthorizationDetails",
+                  "iam:ListMFADevices",
+                  "ec2:DescribeInstances",
+                  "ec2:DescribeSecurityGroups"
+                ],
+                "Resource": "*"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": [],
+      "Tags": []
+    },
+    {
+      "UserName": "lab-admin",
+      "UserId": "AIDALAB-ADMINX",
+      "Arn": "arn:aws:iam::123456789012:user/lab-admin",
+      "Path": "/",
+      "GroupList": [],
+      "UserPolicyList": [],
+      "AttachedManagedPolicies": [
+        {
+          "PolicyName": "AdministratorAccess",
+          "PolicyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+        }
+      ],
+      "Tags": []
+    }
+  ],
+  "GroupDetailList": [
+    {
+      "GroupName": "chat-readers",
+      "GroupId": "AGPACHAT-READE",
+      "Arn": "arn:aws:iam::123456789012:group/chat-readers",
+      "Path": "/",
+      "GroupPolicyList": [
+        {
+          "PolicyName": "read-backups",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "s3:GetObject",
+                  "s3:ListBucket"
+                ],
+                "Resource": [
+                  "arn:aws:s3:::rpcchat-lab-backups-123456789012",
+                  "arn:aws:s3:::rpcchat-lab-backups-123456789012/*"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": []
+    }
+  ],
+  "RoleDetailList": [
+    {
+      "RoleName": "app-deployer",
+      "RoleId": "AROAAPP-DEPLOY",
+      "Arn": "arn:aws:iam::123456789012:role/app-deployer",
+      "Path": "/",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": "arn:aws:iam::123456789012:root"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RolePolicyList": [
+        {
+          "PolicyName": "deployer",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "iam:PassRole",
+                  "ec2:RunInstances",
+                  "ec2:Describe*"
+                ],
+                "Resource": "*"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": [],
+      "InstanceProfileList": [],
+      "Tags": []
+    },
+    {
+      "RoleName": "admin-ec2-role",
+      "RoleId": "AROAADMIN-EC2-",
+      "Arn": "arn:aws:iam::123456789012:role/admin-ec2-role",
+      "Path": "/",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "ec2.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RolePolicyList": [],
+      "AttachedManagedPolicies": [
+        {
+          "PolicyName": "AdministratorAccess",
+          "PolicyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+        }
+      ],
+      "InstanceProfileList": [
+        {
+          "InstanceProfileName": "admin-ec2-profile",
+          "Arn": "arn:aws:iam::123456789012:instance-profile/admin-ec2-profile"
+        }
+      ],
+      "Tags": []
+    },
+    {
+      "RoleName": "rpcchat-instance-role",
+      "RoleId": "AROARPCCHAT-IN",
+      "Arn": "arn:aws:iam::123456789012:role/rpcchat-instance-role",
+      "Path": "/",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "ec2.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RolePolicyList": [
+        {
+          "PolicyName": "s3-backup-access",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "s3:GetObject",
+                  "s3:PutObject",
+                  "s3:ListBucket"
+                ],
+                "Resource": [
+                  "arn:aws:s3:::rpcchat-lab-backups-123456789012",
+                  "arn:aws:s3:::rpcchat-lab-backups-123456789012/*"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "PolicyName": "assume-backup-role",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "sts:AssumeRole",
+                "Resource": "arn:aws:iam::123456789012:role/backup-role"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": [],
+      "InstanceProfileList": [
+        {
+          "InstanceProfileName": "rpcchat-instance-profile",
+          "Arn": "arn:aws:iam::123456789012:instance-profile/rpcchat-instance-profile"
+        }
+      ],
+      "Tags": []
+    },
+    {
+      "RoleName": "backup-role",
+      "RoleId": "AROABACKUP-ROL",
+      "Arn": "arn:aws:iam::123456789012:role/backup-role",
+      "Path": "/",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": [
+                "arn:aws:iam::123456789012:role/rpcchat-instance-role"
+              ]
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RolePolicyList": [
+        {
+          "PolicyName": "backup-s3",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "s3:*",
+                "Resource": [
+                  "arn:aws:s3:::rpcchat-lab-backups-123456789012",
+                  "arn:aws:s3:::rpcchat-lab-backups-123456789012/*"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "PolicyName": "assume-ops-admin",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "sts:AssumeRole",
+                "Resource": "arn:aws:iam::123456789012:role/ops-admin"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": [],
+      "InstanceProfileList": [],
+      "Tags": []
+    },
+    {
+      "RoleName": "ops-admin",
+      "RoleId": "AROAOPS-ADMINX",
+      "Arn": "arn:aws:iam::123456789012:role/ops-admin",
+      "Path": "/",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": [
+                "arn:aws:iam::123456789012:role/backup-role"
+              ]
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RolePolicyList": [],
+      "AttachedManagedPolicies": [
+        {
+          "PolicyName": "AdministratorAccess",
+          "PolicyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+        }
+      ],
+      "InstanceProfileList": [],
+      "Tags": []
+    },
+    {
+      "RoleName": "ci-role",
+      "RoleId": "AROACI-ROLEXXX",
+      "Arn": "arn:aws:iam::123456789012:role/ci-role",
+      "Path": "/",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": "arn:aws:iam::123456789012:root"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RolePolicyList": [
+        {
+          "PolicyName": "ci",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "iam:AttachRolePolicy",
+                  "sts:GetCallerIdentity"
+                ],
+                "Resource": "*"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": [],
+      "InstanceProfileList": [],
+      "Tags": []
+    }
+  ],
+  "Policies": [
+    {
+      "PolicyName": "AdministratorAccess",
+      "Arn": "arn:aws:iam::aws:policy/AdministratorAccess",
+      "DefaultVersionId": "v1",
+      "AttachmentCount": 1,
+      "IsAttachable": true,
+      "PolicyVersionList": [
+        {
+          "VersionId": "v1",
+          "IsDefaultVersion": true,
+          "Document": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "*",
+                "Resource": "*"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "PolicyName": "dev-user-policy",
+      "Arn": "arn:aws:iam::123456789012:policy/dev-user-policy",
+      "DefaultVersionId": "v1",
+      "AttachmentCount": 1,
+      "IsAttachable": true,
+      "PolicyVersionList": [
+        {
+          "VersionId": "v1",
+          "IsDefaultVersion": true,
+          "Document": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "s3:ListAllMyBuckets",
+                  "iam:GetPolicy",
+                  "iam:GetPolicyVersion",
+                  "iam:ListPolicyVersions"
+                ],
+                "Resource": "*"
+              },
+              {
+                "Effect": "Allow",
+                "Action": "iam:CreatePolicyVersion",
+                "Resource": "arn:aws:iam::123456789012:policy/dev-user-policy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "Context": {
+    "MfaKnown": true,
+    "MfaEnabledUsers": [
+      "lab-admin"
+    ],
+    "ExposureKnown": true,
+    "InternetFacingRoles": [
+      "rpcchat-instance-role"
+    ],
+    "ExposureRegions": [
+      "us-east-1"
+    ]
+  }
+}

@@ -1,0 +1,613 @@
+{
+  "tool": {
+    "name": "iamfinder",
+    "version": "0.1.0"
+  },
+  "generated_at": "2026-12-06T18:46:17+00:00",
+  "account_id": "123456789012",
+  "summary": {
+    "users": 4,
+    "roles": 9,
+    "groups": 1,
+    "admin_principals": [
+      "role:admin-ec2-role",
+      "role:ops-admin",
+      "user:lab-admin"
+    ],
+    "principals_with_paths": 5,
+    "by_severity": {
+      "Critical": 4,
+      "High": 1
+    },
+    "context": {
+      "mfa_known": true,
+      "exposure_known": true
+    }
+  },
+  "scoring": {
+    "weights": {
+      "impact": 0.5,
+      "ease": 0.3,
+      "exposure": 0.2
+    },
+    "impact": {
+      "admin": 1.0,
+      "broad": 0.6,
+      "limited": 0.3
+    },
+    "exposure": {
+      "internet_instance_role": 1.0,
+      "user_no_mfa": 0.7,
+      "other": 0.4
+    },
+    "launch_penalty": 0.2
+  },
+  "limitations": [
+    "Condition blocks are not evaluated. Statements that have one are flagged 'conditional' in the evidence.",
+    "Permission boundaries, SCPs, session policies and resource-based policies are not evaluated.",
+    "Only known technique patterns are detected; novel escalation methods are not discovered.",
+    "Single account, single point-in-time snapshot.",
+    "Scores are heuristic. The weights are a judgment call (see 'scoring' in this report)."
+  ],
+  "findings": [
+    {
+      "id": "F-001",
+      "principal": "user:dev-user",
+      "principal_arn": "arn:aws:iam::123456789012:user/dev-user",
+      "title": "user:dev-user can reach admin via CreatePolicyVersion",
+      "path": [
+        "user:dev-user",
+        "ADMIN"
+      ],
+      "hops": 1,
+      "steps": [
+        {
+          "from": "user:dev-user",
+          "to": "ADMIN",
+          "kind": "ESCALATES_TO",
+          "technique_id": "IAM-001",
+          "technique": "CreatePolicyVersion",
+          "requires": [
+            "iam:CreatePolicyVersion"
+          ],
+          "evidence": [
+            "managed policy 'dev-user-policy'",
+            "'dev-user-policy' is attached to user:dev-user"
+          ],
+          "conditional": false,
+          "launches": false,
+          "note": "Rewrite policy 'dev-user-policy' (set as default) to allow *:*",
+          "also": []
+        }
+      ],
+      "conditional": false,
+      "techniques": [
+        "IAM-001"
+      ],
+      "score": 9.4,
+      "severity": "Critical",
+      "breakdown": {
+        "impact": {
+          "value": 1.0,
+          "weight": 0.5,
+          "why": "reaches admin"
+        },
+        "ease": {
+          "value": 1.0,
+          "weight": 0.3,
+          "why": "1 hop"
+        },
+        "exposure": {
+          "value": 0.7,
+          "weight": 0.2,
+          "why": "IAM user without MFA"
+        }
+      },
+      "formula": "round(10 * (0.5*impact + 0.3*ease + 0.2*exposure), 1)",
+      "attack": [
+        "T1098"
+      ],
+      "remediation": [
+        {
+          "technique_id": "IAM-001",
+          "text": "Remove iam:CreatePolicyVersion from non-admin principals. Scope Resource to specific policy ARNs that the principal is not itself attached to. Add a permission boundary or SCP that denies iam:CreatePolicyVersion except for a break-glass admin role."
+        }
+      ],
+      "cloudtrail": [
+        {
+          "technique_id": "IAM-001",
+          "technique": "CreatePolicyVersion",
+          "events": [
+            "iam.amazonaws.com:CreatePolicyVersion"
+          ],
+          "notes": "Check requestParameters.setAsDefault=true and that the caller is not an approved admin. The attacker's policyDocument is a JSON string granting Action * on Resource *. Terraform restoring a policy produces an otherwise identical event, so compare policyDocument and userAgent."
+        }
+      ],
+      "alternatives": []
+    },
+    {
+      "id": "F-002",
+      "principal": "role:rpcchat-instance-role",
+      "principal_arn": "arn:aws:iam::123456789012:role/rpcchat-instance-role",
+      "title": "role:rpcchat-instance-role can reach admin via sts:AssumeRole chain",
+      "path": [
+        "role:rpcchat-instance-role",
+        "role:backup-role",
+        "role:ops-admin",
+        "ADMIN"
+      ],
+      "hops": 2,
+      "steps": [
+        {
+          "from": "role:rpcchat-instance-role",
+          "to": "role:backup-role",
+          "kind": "CAN_ASSUME",
+          "technique_id": "IAM-004",
+          "technique": "sts:AssumeRole chain",
+          "requires": [
+            "sts:AssumeRole"
+          ],
+          "evidence": [
+            "trust policy of role:backup-role names this principal",
+            "inline policy 'assume-backup-role' on role rpcchat-instance-role"
+          ],
+          "conditional": false,
+          "launches": false,
+          "note": "sts:AssumeRole into backup-role",
+          "also": []
+        },
+        {
+          "from": "role:backup-role",
+          "to": "role:ops-admin",
+          "kind": "CAN_ASSUME",
+          "technique_id": "IAM-004",
+          "technique": "sts:AssumeRole chain",
+          "requires": [
+            "sts:AssumeRole"
+          ],
+          "evidence": [
+            "trust policy of role:ops-admin names this principal",
+            "inline policy 'assume-ops-admin' on role backup-role"
+          ],
+          "conditional": false,
+          "launches": false,
+          "note": "sts:AssumeRole into ops-admin",
+          "also": []
+        },
+        {
+          "from": "role:ops-admin",
+          "to": "ADMIN",
+          "kind": "IS_ADMIN",
+          "technique_id": null,
+          "technique": "Already administrator",
+          "requires": [
+            "*:*"
+          ],
+          "evidence": [
+            "managed policy 'AdministratorAccess'"
+          ],
+          "conditional": false,
+          "launches": false,
+          "note": "Effectively allowed *:* on *",
+          "also": []
+        }
+      ],
+      "conditional": false,
+      "techniques": [
+        "IAM-004"
+      ],
+      "score": 9.3,
+      "severity": "Critical",
+      "breakdown": {
+        "impact": {
+          "value": 1.0,
+          "weight": 0.5,
+          "why": "reaches admin"
+        },
+        "ease": {
+          "value": 0.75,
+          "weight": 0.3,
+          "why": "2 hops"
+        },
+        "exposure": {
+          "value": 1.0,
+          "weight": 0.2,
+          "why": "instance role on an internet-facing host"
+        }
+      },
+      "formula": "round(10 * (0.5*impact + 0.3*ease + 0.2*exposure), 1)",
+      "attack": [
+        "T1078.004"
+      ],
+      "remediation": [
+        {
+          "technique_id": "IAM-004",
+          "text": "Tighten each role's trust policy to the specific principals that need it. Remove sts:AssumeRole on * from identity policies. Add conditions (MFA, source identity, external id). Break chains that end at an admin role."
+        }
+      ],
+      "cloudtrail": [
+        {
+          "technique_id": "IAM-004",
+          "technique": "sts:AssumeRole chain",
+          "events": [
+            "sts.amazonaws.com:AssumeRole"
+          ],
+          "notes": "A role-to-role call has userIdentity.type AssumedRole. sessionContext.sessionIssuer names the role the caller is already in; to find who got that session, match userIdentity.accessKeyId to responseElements.credentials.accessKeyId of the earlier AssumeRole. Role-to-role assumptions that never happened before stand out."
+        }
+      ],
+      "alternatives": []
+    },
+    {
+      "id": "F-003",
+      "principal": "role:backup-role",
+      "principal_arn": "arn:aws:iam::123456789012:role/backup-role",
+      "title": "role:backup-role can reach admin via sts:AssumeRole chain",
+      "path": [
+        "role:backup-role",
+        "role:ops-admin",
+        "ADMIN"
+      ],
+      "hops": 1,
+      "steps": [
+        {
+          "from": "role:backup-role",
+          "to": "role:ops-admin",
+          "kind": "CAN_ASSUME",
+          "technique_id": "IAM-004",
+          "technique": "sts:AssumeRole chain",
+          "requires": [
+            "sts:AssumeRole"
+          ],
+          "evidence": [
+            "trust policy of role:ops-admin names this principal",
+            "inline policy 'assume-ops-admin' on role backup-role"
+          ],
+          "conditional": false,
+          "launches": false,
+          "note": "sts:AssumeRole into ops-admin",
+          "also": []
+        },
+        {
+          "from": "role:ops-admin",
+          "to": "ADMIN",
+          "kind": "IS_ADMIN",
+          "technique_id": null,
+          "technique": "Already administrator",
+          "requires": [
+            "*:*"
+          ],
+          "evidence": [
+            "managed policy 'AdministratorAccess'"
+          ],
+          "conditional": false,
+          "launches": false,
+          "note": "Effectively allowed *:* on *",
+          "also": []
+        }
+      ],
+      "conditional": false,
+      "techniques": [
+        "IAM-004"
+      ],
+      "score": 8.8,
+      "severity": "Critical",
+      "breakdown": {
+        "impact": {
+          "value": 1.0,
+          "weight": 0.5,
+          "why": "reaches admin"
+        },
+        "ease": {
+          "value": 1.0,
+          "weight": 0.3,
+          "why": "1 hop"
+        },
+        "exposure": {
+          "value": 0.4,
+          "weight": 0.2,
+          "why": "role or user with MFA, not known to be exposed"
+        }
+      },
+      "formula": "round(10 * (0.5*impact + 0.3*ease + 0.2*exposure), 1)",
+      "attack": [
+        "T1078.004"
+      ],
+      "remediation": [
+        {
+          "technique_id": "IAM-004",
+          "text": "Tighten each role's trust policy to the specific principals that need it. Remove sts:AssumeRole on * from identity policies. Add conditions (MFA, source identity, external id). Break chains that end at an admin role."
+        }
+      ],
+      "cloudtrail": [
+        {
+          "technique_id": "IAM-004",
+          "technique": "sts:AssumeRole chain",
+          "events": [
+            "sts.amazonaws.com:AssumeRole"
+          ],
+          "notes": "A role-to-role call has userIdentity.type AssumedRole. sessionContext.sessionIssuer names the role the caller is already in; to find who got that session, match userIdentity.accessKeyId to responseElements.credentials.accessKeyId of the earlier AssumeRole. Role-to-role assumptions that never happened before stand out."
+        }
+      ],
+      "alternatives": []
+    },
+    {
+      "id": "F-004",
+      "principal": "role:ci-role",
+      "principal_arn": "arn:aws:iam::123456789012:role/ci-role",
+      "title": "role:ci-role can reach admin via Attach managed policy (User/Role/Group)",
+      "path": [
+        "role:ci-role",
+        "ADMIN"
+      ],
+      "hops": 1,
+      "steps": [
+        {
+          "from": "role:ci-role",
+          "to": "ADMIN",
+          "kind": "ESCALATES_TO",
+          "technique_id": "IAM-003",
+          "technique": "Attach managed policy (User/Role/Group)",
+          "requires": [
+            "iam:Attach{User,Role,Group}Policy"
+          ],
+          "evidence": [
+            "inline policy 'ci' on role ci-role"
+          ],
+          "conditional": false,
+          "launches": false,
+          "note": "Attach AdministratorAccess to your own role",
+          "also": []
+        }
+      ],
+      "conditional": false,
+      "techniques": [
+        "IAM-003"
+      ],
+      "score": 8.8,
+      "severity": "Critical",
+      "breakdown": {
+        "impact": {
+          "value": 1.0,
+          "weight": 0.5,
+          "why": "reaches admin"
+        },
+        "ease": {
+          "value": 1.0,
+          "weight": 0.3,
+          "why": "1 hop"
+        },
+        "exposure": {
+          "value": 0.4,
+          "weight": 0.2,
+          "why": "role or user with MFA, not known to be exposed"
+        }
+      },
+      "formula": "round(10 * (0.5*impact + 0.3*ease + 0.2*exposure), 1)",
+      "attack": [
+        "T1098.003"
+      ],
+      "remediation": [
+        {
+          "technique_id": "IAM-003",
+          "text": "Remove iam:Attach*Policy from non-admin principals, or restrict it with an iam:PolicyARN condition to a fixed allow-list. Use a permission boundary so attached policies cannot exceed it."
+        }
+      ],
+      "cloudtrail": [
+        {
+          "technique_id": "IAM-003",
+          "technique": "Attach managed policy (User/Role/Group)",
+          "events": [
+            "iam.amazonaws.com:AttachUserPolicy",
+            "iam.amazonaws.com:AttachRolePolicy",
+            "iam.amazonaws.com:AttachGroupPolicy"
+          ],
+          "notes": "Alert on requestParameters.policyArn ending in /AdministratorAccess."
+        }
+      ],
+      "alternatives": []
+    },
+    {
+      "id": "F-005",
+      "principal": "role:app-deployer",
+      "principal_arn": "arn:aws:iam::123456789012:role/app-deployer",
+      "title": "role:app-deployer can reach admin via PassRole + RunInstances",
+      "path": [
+        "role:app-deployer",
+        "role:admin-ec2-role",
+        "ADMIN"
+      ],
+      "hops": 1,
+      "steps": [
+        {
+          "from": "role:app-deployer",
+          "to": "role:admin-ec2-role",
+          "kind": "ESCALATES_TO",
+          "technique_id": "IAM-002",
+          "technique": "PassRole + RunInstances",
+          "requires": [
+            "iam:PassRole",
+            "ec2:RunInstances"
+          ],
+          "evidence": [
+            "inline policy 'deployer' on role app-deployer"
+          ],
+          "conditional": false,
+          "launches": true,
+          "note": "Launch an EC2 instance with profile 'admin-ec2-profile', read role credentials from IMDS",
+          "also": []
+        },
+        {
+          "from": "role:admin-ec2-role",
+          "to": "ADMIN",
+          "kind": "IS_ADMIN",
+          "technique_id": null,
+          "technique": "Already administrator",
+          "requires": [
+            "*:*"
+          ],
+          "evidence": [
+            "managed policy 'AdministratorAccess'"
+          ],
+          "conditional": false,
+          "launches": false,
+          "note": "Effectively allowed *:* on *",
+          "also": []
+        }
+      ],
+      "conditional": false,
+      "techniques": [
+        "IAM-002"
+      ],
+      "score": 8.2,
+      "severity": "High",
+      "breakdown": {
+        "impact": {
+          "value": 1.0,
+          "weight": 0.5,
+          "why": "reaches admin"
+        },
+        "ease": {
+          "value": 0.8,
+          "weight": 0.3,
+          "why": "1 hop, minus 0.2 for launching resources"
+        },
+        "exposure": {
+          "value": 0.4,
+          "weight": 0.2,
+          "why": "role or user with MFA, not known to be exposed"
+        }
+      },
+      "formula": "round(10 * (0.5*impact + 0.3*ease + 0.2*exposure), 1)",
+      "attack": [
+        "T1552.005",
+        "T1578.002"
+      ],
+      "remediation": [
+        {
+          "technique_id": "IAM-002",
+          "text": "Restrict iam:PassRole to the exact role ARNs the principal legitimately needs and add the iam:PassedToService condition. Never leave an admin-capable role behind an instance profile that a non-admin can pass. Require IMDSv2."
+        }
+      ],
+      "cloudtrail": [
+        {
+          "technique_id": "IAM-002",
+          "technique": "PassRole + RunInstances",
+          "events": [
+            "ec2.amazonaws.com:RunInstances"
+          ],
+          "notes": "PassRole is not logged as its own event. Look for requestParameters.iamInstanceProfile in RunInstances, then credential use from the new instance."
+        }
+      ],
+      "alternatives": [
+        {
+          "path": [
+            "role:app-deployer",
+            "role:rpcchat-instance-role",
+            "role:backup-role",
+            "role:ops-admin",
+            "ADMIN"
+          ],
+          "hops": 3,
+          "steps": [
+            {
+              "from": "role:app-deployer",
+              "to": "role:rpcchat-instance-role",
+              "kind": "ESCALATES_TO",
+              "technique_id": "IAM-002",
+              "technique": "PassRole + RunInstances",
+              "requires": [
+                "iam:PassRole",
+                "ec2:RunInstances"
+              ],
+              "evidence": [
+                "inline policy 'deployer' on role app-deployer"
+              ],
+              "conditional": false,
+              "launches": true,
+              "note": "Launch an EC2 instance with profile 'rpcchat-instance-profile', read role credentials from IMDS",
+              "also": []
+            },
+            {
+              "from": "role:rpcchat-instance-role",
+              "to": "role:backup-role",
+              "kind": "CAN_ASSUME",
+              "technique_id": "IAM-004",
+              "technique": "sts:AssumeRole chain",
+              "requires": [
+                "sts:AssumeRole"
+              ],
+              "evidence": [
+                "trust policy of role:backup-role names this principal",
+                "inline policy 'assume-backup-role' on role rpcchat-instance-role"
+              ],
+              "conditional": false,
+              "launches": false,
+              "note": "sts:AssumeRole into backup-role",
+              "also": []
+            },
+            {
+              "from": "role:backup-role",
+              "to": "role:ops-admin",
+              "kind": "CAN_ASSUME",
+              "technique_id": "IAM-004",
+              "technique": "sts:AssumeRole chain",
+              "requires": [
+                "sts:AssumeRole"
+              ],
+              "evidence": [
+                "trust policy of role:ops-admin names this principal",
+                "inline policy 'assume-ops-admin' on role backup-role"
+              ],
+              "conditional": false,
+              "launches": false,
+              "note": "sts:AssumeRole into ops-admin",
+              "also": []
+            },
+            {
+              "from": "role:ops-admin",
+              "to": "ADMIN",
+              "kind": "IS_ADMIN",
+              "technique_id": null,
+              "technique": "Already administrator",
+              "requires": [
+                "*:*"
+              ],
+              "evidence": [
+                "managed policy 'AdministratorAccess'"
+              ],
+              "conditional": false,
+              "launches": false,
+              "note": "Effectively allowed *:* on *",
+              "also": []
+            }
+          ],
+          "conditional": false,
+          "techniques": [
+            "IAM-002",
+            "IAM-004"
+          ],
+          "score": 6.7,
+          "severity": "Medium",
+          "breakdown": {
+            "impact": {
+              "value": 1.0,
+              "weight": 0.5,
+              "why": "reaches admin"
+            },
+            "ease": {
+              "value": 0.3,
+              "weight": 0.3,
+              "why": "3 hops, minus 0.2 for launching resources"
+            },
+            "exposure": {
+              "value": 0.4,
+              "weight": 0.2,
+              "why": "role or user with MFA, not known to be exposed"
+            }
+          },
+          "formula": "round(10 * (0.5*impact + 0.3*ease + 0.2*exposure), 1)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,496 @@
+{
+  "Events": [
+    {
+      "EventId": "ed3418fb-4057-4cf3-bd30-ba047f757bc7",
+      "EventName": "CreateAccessKey",
+      "ReadOnly": "false",
+      "AccessKeyId": "ASIAE7D305DE5CFD6710",
+      "EventTime": 1789745499.0,
+      "EventSource": "iam.amazonaws.com",
+      "Username": "root",
+      "Resources": [
+        {
+          "ResourceType": "AWS::IAM::AccessKey",
+          "ResourceName": "AKIA87286E1DB5C60E37"
+        },
+        {
+          "ResourceType": "AWS::IAM::User",
+          "ResourceName": "REDACTED-3"
+        }
+      ],
+      "CloudTrailEvent": "{\"eventVersion\": \"1.11\", \"userIdentity\": {\"type\": \"Root\", \"principalId\": \"123456789012\", \"arn\": \"arn:aws:iam::123456789012:root\", \"accountId\": \"123456789012\", \"accessKeyId\": \"ASIAE7D305DE5CFD6710\", \"userName\": \"REDACTED-1\", \"sessionContext\": {\"attributes\": {\"creationDate\": \"2026-09-18T15:26:24Z\", \"mfaAuthenticated\": \"true\"}}}, \"eventTime\": \"2026-09-18T15:31:39Z\", \"eventSource\": \"iam.amazonaws.com\", \"eventName\": \"CreateAccessKey\", \"awsRegion\": \"us-east-1\", \"sourceIPAddress\": \"203.0.113.166\", \"userAgent\": \"Mozilla/5.0 (X11; Linux x86_64; rv:155.0) Gecko/20100101 Firefox/155.0\", \"requestParameters\": {\"userName\": \"REDACTED-3\"}, \"responseElements\": {\"accessKey\": {\"userName\": \"REDACTED-3\", \"accessKeyId\": \"AKIA87286E1DB5C60E37\", \"status\": \"Active\", \"createDate\": \"2026-09-18T15:31:39Z\"}}, \"requestID\": \"566128be-f7bb-4001-ab17-9b256bd890d3\", \"eventID\": \"ed3418fb-4057-4cf3-bd30-ba047f757bc7\", \"readOnly\": false, \"eventType\": \"AwsApiCall\", \"managementEvent\": true, \"recipientAccountId\": \"123456789012\", \"eventCategory\": \"Management\", \"tlsDetails\": {\"tlsVersion\": \"TLSv1.3\", \"cipherSuite\": \"TLS_AES_128_GCM_SHA256\", \"clientProvidedHostHeader\": \"iam.amazonaws.com\"}, \"sessionCredentialFromConsole\": \"true\"}"
+    },
+    {
+      "EventId": "c1ca0dac-65aa-4a75-88a9-3991d34dfc45",
+      "EventName": "CreateAccessKey",
+      "ReadOnly": "false",
+      "AccessKeyId": "ASIA3F30E7346B9C711E",
+      "EventTime": 1796286466.0,
+      "EventSource": "iam.amazonaws.com",
+      "Username": "root",
+      "Resources": [
+        {
+          "ResourceType": "AWS::IAM::AccessKey",
+          "ResourceName": "AKIAE7BFAF33736CFD78"
+        },
+        {
+          "ResourceType": "AWS::IAM::User",
+          "ResourceName": "REDACTED-2"
+        }
+      ],
+      "CloudTrailEvent": "{\"eventVersion\": \"1.11\", \"userIdentity\": {\"type\": \"Root\", \"principalId\": \"123456789012\", \"arn\": \"arn:aws:iam::123456789012:root\", \"accountId\": \"123456789012\", \"accessKeyId\": \"ASIA3F30E7346B9C711E\", \"userName\": \"REDACTED-1\", \"sessionContext\": {\"attributes\": {\"creationDate\": \"2026-12-03T08:10:30Z\", \"mfaAuthenticated\": \"true\"}}}, \"eventTime\": \"2026-12-03T08:27:46Z\", \"eventSource\": \"iam.amazonaws.com\", \"eventName\": \"CreateAccessKey\", \"awsRegion\": \"us-east-1\", \"sourceIPAddress\": \"203.0.113.83\", \"userAgent\": \"Mozilla/5.0 (X11; Linux x86_64; rv:161.0) Gecko/20100101 Firefox/161.0\", \"requestParameters\": {\"userName\": \"REDACTED-2\"}, \"responseElements\": {\"accessKey\": {\"userName\": \"REDACTED-2\", \"accessKeyId\": \"AKIAE7BFAF33736CFD78\", \"status\": \"Active\", \"createDate\": \"2026-12-03T08:27:46Z\"}}, \"requestID\": \"8db8c3c5-8987-4bad-8152-7a067898b02c\", \"eventID\": \"c1ca0dac-65aa-4a75-88a9-3991d34dfc45\", \"readOnly\": false, \"eventType\": \"AwsApiCall\", \"managementEvent\": true, \"recipientAccountId\": \"123456789012\", \"eventCategory\": \"Management\", \"tlsDetails\": {\"tlsVersion\": \"TLSv1.3\", \"cipherSuite\": \"TLS_AES_128_GCM_SHA256\", \"clientProvidedHostHeader\": \"iam.amazonaws.com\"}, \"sessionCredentialFromConsole\": \"true\"}"
+    },
+    {
+      "EventId": "79ee319e-2ed7-4951-843e-4f19ea5ee4da",
+      "EventName": "AttachRolePolicy",
+      "ReadOnly": "false",
+      "AccessKeyId": "AKIAE7BFAF33736CFD78",
+      "EventTime": 1796558939.0,
+      "EventSource": "iam.amazonaws.com",
+      "Username": "REDACTED-2",
+      "Resources": [
+        {
+          "ResourceType": "AWS::IAM::Policy",
+          "ResourceName": "arn:aws:iam::aws:policy/AdministratorAccess"
+        },
+        {
+          "ResourceType": "AWS::IAM::Role",
+          "ResourceName": "admin-ec2-role"
+        }
+      ],
+      "CloudTrailEvent": "{\"eventVersion\": \"1.11\", \"userIdentity\": {\"type\": \"IAMUser\", \"principalId\": \"AIDAB64F41D17B3356EB\", \"arn\": \"arn:aws:iam::123456789012:user/REDACTED-2\", \"accountId\": \"123456789012\", \"accessKeyId\": \"AKIAE7BFAF33736CFD78\", \"userName\": \"REDACTED-2\"}, \"eventTime\": \"2026-12-06T12:08:59Z\", \"eventSource\": \"iam.amazonaws.com\", \"eventName\": \"AttachRolePolicy\", \"awsRegion\": \"us-east-1\", \"sourceIPAddress\": \"203.0.113.239\", \"userAgent\": \"APN/1.0 HashiCorp/1.0 Terraform/1.15.9 (+https://www.terraform.io) terraform-provider-aws/5.100.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go-v2/1.36.3 ua/2.1 os/linux lang/go#1.23.10 md/GOOS#linux md/GOARCH#amd64 api/iam#1.42.0 m/n\", \"requestParameters\": {\"roleName\": \"admin-ec2-role\", \"policyArn\": \"arn:aws:iam::aws:policy/AdministratorAccess\"}, \"responseElements\": null, \"requestID\": \"c8e7205f-0988-47ee-8187-3a8ee3b8e332\", \"eventID\": \"79ee319e-2ed7-4951-843e-4f19ea5ee4da\", \"readOnly\": false, \"eventType\": \"AwsApiCall\", \"managementEvent\": true, \"recipientAccountId\": \"123456789012\", \"eventCategory\": \"Management\", \"tlsDetails\": {\"tlsVersion\": \"TLSv1.3\", \"cipherSuite\": \"TLS_AES_128_GCM_SHA256\", \"clientProvidedHostHeader\": \"iam.amazonaws.com\"}}"
+    },
+    {
+      "EventId": "7dbef608-460c-4da3-aa8c-496882a9de77",
+      "EventName": "RunInstances",
+      "ReadOnly": "false",
+      "AccessKeyId": "AKIAE7BFAF33736CFD78",
+      "EventTime": 1796558947.0,
+      "EventSource": "ec2.amazonaws.com",
+      "Username": "REDACTED-2",
+      "Resources": [
+        {
+          "ResourceType": "AWS::EC2::Ami",
+          "ResourceName": "ami-03131b864b200af53"
+        },
+        {
+          "ResourceType": "AWS::IAM::InstanceProfile",
+          "ResourceName": "rpcchat-instance-profile"
+        },
+        {
+          "ResourceType": "AWS::EC2::SecurityGroup",
+          "ResourceName": "sg-002094d4dea492541"
+        },
+        {
+          "ResourceType": "AWS::EC2::Subnet",
+          "ResourceName": "subnet-027481bdba97ab42e"
+        }
+      ],
+      "CloudTrailEvent": "{\"eventVersion\": \"1.11\", \"userIdentity\": {\"type\": \"IAMUser\", \"principalId\": \"AIDAB64F41D17B3356EB\", \"arn\": \"arn:aws:iam::123456789012:user/REDACTED-2\", \"accountId\": \"123456789012\", \"accessKeyId\": \"AKIAE7BFAF33736CFD78\", \"userName\": \"REDACTED-2\"}, \"eventTime\": \"2026-12-06T12:09:07Z\", \"eventSource\": \"ec2.amazonaws.com\", \"eventName\": \"RunInstances\", \"awsRegion\": \"us-east-1\", \"sourceIPAddress\": \"203.0.113.239\", \"userAgent\": \"APN/1.0 HashiCorp/1.0 Terraform/1.15.9 (+https://www.terraform.io) terraform-provider-aws/5.100.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go-v2/1.36.3 ua/2.1 os/linux lang/go#1.23.10 md/GOOS#linux md/GOARCH#amd64 api/ec2#1.224.1 m/n\", \"errorCode\": \"Client.InvalidParameterValue\", \"errorMessage\": \"Value (rpcchat-instance-profile) for parameter iamInstanceProfile.name is invalid. Invalid IAM Instance Profile name\", \"requestParameters\": {\"instancesSet\": {\"items\": [{\"imageId\": \"ami-03131b864b200af53\", \"minCount\": 1, \"maxCount\": 1}]}, \"userData\": \"<sensitiveDataRemoved>\", \"instanceType\": \"t3.micro\", \"blockDeviceMapping\": {\"items\": [{\"deviceName\": \"/dev/xvda\", \"ebs\": {\"volumeSize\": 8, \"deleteOnTermination\": true, \"encrypted\": true}}]}, \"monitoring\": {\"enabled\": false}, \"disableApiTermination\": false, \"disableApiStop\": false, \"clientToken\": \"terraform-20261206120907224300000003\", \"networkInterfaceSet\": {\"items\": [{\"deviceIndex\": 0, \"subnetId\": \"subnet-027481bdba97ab42e\", \"associatePublicIpAddress\": true, \"groupSet\": {\"items\": [{\"groupId\": \"sg-002094d4dea492541\"}]}}]}, \"iamInstanceProfile\": {\"name\": \"rpcchat-instance-profile\"}, \"ebsOptimized\": false, \"tagSpecificationSet\": {\"items\": [{\"resourceType\": \"instance\", \"tags\": [{\"key\": \"Name\", \"value\": \"rpcchat-host\"}, {\"key\": \"Project\", \"value\": \"iam-attack-path-finder\"}, {\"key\": \"Purpose\", \"value\": \"deliberately-vulnerable\"}, {\"key\": \"Environment\", \"value\": \"lab\"}]}, {\"resourceType\": \"volume\", \"tags\": [{\"key\": \"Environment\", \"value\": \"lab\"}, {\"key\": \"Project\", \"value\": \"iam-attack-path-finder\"}, {\"key\": \"Purpose\", \"value\": \"deliberately-vulnerable\"}]}]}, \"creditSpecification\": {\"cpuCredits\": \"unlimited\"}, \"hibernationOptions\": {\"configured\": false}, \"metadataOptions\": {\"httpTokens\": \"required\", \"httpEndpoint\": \"enabled\", \"httpProtocolIpv6\": \"disabled\"}}, \"responseElements\": null, \"requestID\": \"8a6878a5-b1ca-4d58-83fd-6764e39ae61f\", \"eventID\": \"7dbef608-460c-4da3-aa8c-496882a9de77\", \"readOnly\": false, \"eventType\": \"AwsApiCall\", \"managementEvent\": true, \"recipientAccountId\": \"123456789012\", \"eventCategory\": \"Management\", \"tlsDetails\": {\"tlsVersion\": \"TLSv1.3\", \"cipherSuite\": \"TLS_AES_128_GCM_SHA256\", \"clientProvidedHostHeader\": \"ec2.us-east-1.amazonaws.com\"}}"
+    },
+    {
+      "EventId": "30ce6919-c2d4-48bd-b20c-fba97b8fe5b4",
+      "EventName": "RunInstances",
+      "ReadOnly": "false",
+      "AccessKeyId": "AKIAE7BFAF33736CFD78",
+      "EventTime": 1796558950.0,
+      "EventSource": "ec2.amazonaws.com",
+      "Username": "REDACTED-2",
+      "Resources": [
+        {
+          "ResourceType": "AWS::EC2::VPC",
+          "ResourceName": "vpc-0677c13b04bc697a9"
+        },
+        {
+          "ResourceType": "AWS::EC2::Ami",
+          "ResourceName": "ami-03131b864b200af53"
+        },
+        {
+          "ResourceType": "AWS::IAM::InstanceProfile",
+          "ResourceName": "rpcchat-instance-profile"
+        },
+        {
+          "ResourceType": "AWS::IAM::InstanceProfile",
+          "ResourceName": "AIPAC8F4A9C47C06DC93"
+        },
+        {
+          "ResourceType": "AWS::IAM::InstanceProfile",
+          "ResourceName": "arn:aws:iam::123456789012:instance-profile/rpcchat-instance-profile"
+        },
+        {
+          "ResourceType": "AWS::EC2::NetworkInterface",
+          "ResourceName": "eni-034ee6f8ef27dd4af"
+        },
+        {
+          "ResourceType": "AWS::EC2::Instance",
+          "ResourceName": "i-448fcdc947aa6323b"
+        },
+        {
+          "ResourceType": "AWS::EC2::SecurityGroup",
+          "ResourceName": "sg-002094d4dea492541"
+        },
+        {
+          "ResourceType": "AWS::EC2::SecurityGroup",
+          "ResourceName": "rpcchat-lab-sg"
+        },
+        {
+          "ResourceType": "AWS::EC2::Subnet",
+          "ResourceName": "subnet-027481bdba97ab42e"
+        }
+      ],
+      "CloudTrailEvent": "{\"eventVersion\": \"1.11\", \"userIdentity\": {\"type\": \"IAMUser\", \"principalId\": \"AIDAB64F41D17B3356EB\", \"arn\": \"arn:aws:iam::123456789012:user/REDACTED-2\", \"accountId\": \"123456789012\", \"accessKeyId\": \"AKIAE7BFAF33736CFD78\", \"userName\": \"REDACTED-2\"}, \"eventTime\": \"2026-12-06T12:09:10Z\", \"eventSource\": \"ec2.amazonaws.com\", \"eventName\": \"RunInstances\", \"awsRegion\": \"us-east-1\", \"sourceIPAddress\": \"203.0.113.239\", \"userAgent\": \"APN/1.0 HashiCorp/1.0 Terraform/1.15.9 (+https://www.terraform.io) terraform-provider-aws/5.100.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go-v2/1.36.3 ua/2.1 os/linux lang/go#1.23.10 md/GOOS#linux md/GOARCH#amd64 api/ec2#1.224.1 m/n\", \"requestParameters\": {\"instancesSet\": {\"items\": [{\"imageId\": \"ami-03131b864b200af53\", \"minCount\": 1, \"maxCount\": 1}]}, \"userData\": \"<sensitiveDataRemoved>\", \"instanceType\": \"t3.micro\", \"blockDeviceMapping\": {\"items\": [{\"deviceName\": \"/dev/xvda\", \"ebs\": {\"volumeSize\": 8, \"deleteOnTermination\": true, \"encrypted\": true}}]}, \"monitoring\": {\"enabled\": false}, \"disableApiTermination\": false, \"disableApiStop\": false, \"clientToken\": \"terraform-20261206120907224300000003\", \"networkInterfaceSet\": {\"items\": [{\"deviceIndex\": 0, \"subnetId\": \"subnet-027481bdba97ab42e\", \"associatePublicIpAddress\": true, \"groupSet\": {\"items\": [{\"groupId\": \"sg-002094d4dea492541\"}]}}]}, \"iamInstanceProfile\": {\"name\": \"rpcchat-instance-profile\"}, \"ebsOptimized\": false, \"tagSpecificationSet\": {\"items\": [{\"resourceType\": \"instance\", \"tags\": [{\"key\": \"Name\", \"value\": \"rpcchat-host\"}, {\"key\": \"Project\", \"value\": \"iam-attack-path-finder\"}, {\"key\": \"Purpose\", \"value\": \"deliberately-vulnerable\"}, {\"key\": \"Environment\", \"value\": \"lab\"}]}, {\"resourceType\": \"volume\", \"tags\": [{\"key\": \"Environment\", \"value\": \"lab\"}, {\"key\": \"Project\", \"value\": \"iam-attack-path-finder\"}, {\"key\": \"Purpose\", \"value\": \"deliberately-vulnerable\"}]}]}, \"creditSpecification\": {\"cpuCredits\": \"unlimited\"}, \"hibernationOptions\": {\"configured\": false}, \"metadataOptions\": {\"httpTokens\": \"required\", \"httpEndpoint\": \"enabled\", \"httpProtocolIpv6\": \"disabled\"}}, \"responseElements\": {\"requestId\": \"cc7807b0-6000-451f-9d8c-4104c6e51c29\", \"reservationId\": \"r-0e92bfef92efad486\", \"ownerId\": \"123456789012\", \"groupSet\": {}, \"instancesSet\": {\"items\": [{\"instanceId\": \"i-448fcdc947aa6323b\", \"imageId\": \"ami-03131b864b200af53\", \"bootMode\": \"uefi-preferred\", \"currentInstanceBootMode\": \"uefi\", \"instanceState\": {\"code\": 0, \"name\": \"pending\"}, \"privateDnsName\": \"ip-172-31-88-31.ec2.internal\", \"operator\": {\"managed\": false}, \"amiLaunchIndex\": 0, \"productCodes\": {}, \"instanceType\": \"t3.micro\", \"launchTime\": 1796558950000, \"placement\": {\"availabilityZone\": \"us-east-1b\", \"availabilityZoneId\": \"use1-az2\", \"tenancy\": \"default\"}, \"monitoring\": {\"state\": \"disabled\"}, \"subnetId\": \"subnet-027481bdba97ab42e\", \"vpcId\": \"vpc-0677c13b04bc697a9\", \"privateIpAddress\": \"172.31.88.31\", \"stateReason\": {\"code\": \"pending\", \"message\": \"pending\"}, \"architecture\": \"x86_64\", \"rootDeviceType\": \"ebs\", \"rootDeviceName\": \"/dev/xvda\", \"blockDeviceMapping\": {}, \"virtualizationType\": \"hvm\", \"hypervisor\": \"xen\", \"tagSet\": {\"items\": [{\"key\": \"Environment\", \"value\": \"lab\"}, {\"key\": \"Project\", \"value\": \"iam-attack-path-finder\"}, {\"key\": \"Purpose\", \"value\": \"deliberately-vulnerable\"}, {\"key\": \"Name\", \"value\": \"rpcchat-host\"}]}, \"clientToken\": \"terraform-20261206120907224300000003\", \"groupSet\": {\"items\": [{\"groupId\": \"sg-002094d4dea492541\", \"groupName\": \"rpcchat-lab-sg\"}]}, \"sourceDestCheck\": true, \"networkInterfaceSet\": {\"items\": [{\"networkInterfaceId\": \"eni-034ee6f8ef27dd4af\", \"subnetId\": \"subnet-027481bdba97ab42e\", \"vpcId\": \"vpc-0677c13b04bc697a9\", \"ownerId\": \"123456789012\", \"operator\": {\"managed\": false}, \"status\": \"in-use\", \"macAddress\": \"12:ff:c7:84:53:a3\", \"privateIpAddress\": \"172.31.88.31\", \"privateDnsName\": \"ip-172-31-88-31.ec2.internal\", \"sourceDestCheck\": true, \"interfaceType\": \"interface\", \"groupSet\": {\"items\": [{\"groupId\": \"sg-002094d4dea492541\", \"groupName\": \"rpcchat-lab-sg\"}]}, \"attachment\": {\"attachmentId\": \"eni-attach-0854a771905ec87ac\", \"deviceIndex\": 0, \"networkCardIndex\": 0, \"status\": \"attaching\", \"attachTime\": 1796558950000, \"deleteOnTermination\": true}, \"privateIpAddressesSet\": {\"item\": [{\"privateIpAddress\": \"172.31.88.31\", \"privateDnsName\": \"ip-172-31-88-31.ec2.internal\", \"primary\": true}]}, \"ipv6AddressesSet\": {}, \"tagSet\": {}}]}, \"iamInstanceProfile\": {\"arn\": \"arn:aws:iam::123456789012:instance-profile/rpcchat-instance-profile\", \"id\": \"AIPAC8F4A9C47C06DC93\"}, \"ebsOptimized\": false, \"enaSupport\": true, \"cpuOptions\": {\"coreCount\": 1, \"threadsPerCore\": 2}, \"capacityReservationSpecification\": {\"capacityReservationPreference\": \"open\"}, \"hibernationOptions\": {\"configured\": false}, \"enclaveOptions\": {\"enabled\": false}, \"metadataOptions\": {\"state\": \"pending\", \"httpTokens\": \"required\", \"httpPutResponseHopLimit\": 2, \"httpEndpoint\": \"enabled\", \"httpProtocolIpv4\": \"enabled\", \"httpProtocolIpv6\": \"disabled\", \"instanceMetadataTags\": \"disabled\"}, \"maintenanceOptions\": {\"autoRecovery\": \"default\", \"rebootMigration\": \"default\"}, \"privateDnsNameOptions\": {\"hostnameType\": \"ip-name\", \"enableResourceNameDnsARecord\": false, \"enableResourceNameDnsAAAARecord\": false}}]}}, \"requestID\": \"cc7807b0-6000-451f-9d8c-4104c6e51c29\", \"eventID\": \"30ce6919-c2d4-48bd-b20c-fba97b8fe5b4\", \"readOnly\": false, \"resources\": [{\"accountId\": \"123456789012\", \"type\": \"AWS::EC2::Instance\", \"ARN\": \"arn:aws:ec2:us-east-1:123456789012:instance/i-448fcdc947aa6323b\"}], \"eventType\": \"AwsApiCall\", \"managementEvent\": true, \"recipientAccountId\": \"123456789012\", \"eventCategory\": \"Management\", \"tlsDetails\": {\"tlsVersion\": \"TLSv1.3\", \"cipherSuite\": \"TLS_AES_128_GCM_SHA256\", \"clientProvidedHostHeader\": \"ec2.us-east-1.amazonaws.com\"}}"
+    },
+    {
+      "EventId": "0cf93648-10e3-4188-84a6-4ff60f05f3aa",
+      "EventName": "AttachRolePolicy",
+      "ReadOnly": "false",
+      "AccessKeyId": "AKIAE7BFAF33736CFD78",
+      "EventTime": 1796558961.0,
+      "EventSource": "iam.amazonaws.com",
+      "Username": "REDACTED-2",
+      "Resources": [
+        {
+          "ResourceType": "AWS::IAM::Policy",
+          "ResourceName": "arn:aws:iam::aws:policy/AdministratorAccess"
+        },
+        {
+          "ResourceType": "AWS::IAM::Role",
+          "ResourceName": "ops-admin"
+        }
+      ],
+      "CloudTrailEvent": "{\"eventVersion\": \"1.11\", \"userIdentity\": {\"type\": \"IAMUser\", \"principalId\": \"AIDAB64F41D17B3356EB\", \"arn\": \"arn:aws:iam::123456789012:user/REDACTED-2\", \"accountId\": \"123456789012\", \"accessKeyId\": \"AKIAE7BFAF33736CFD78\", \"userName\": \"REDACTED-2\"}, \"eventTime\": \"2026-12-06T12:09:21Z\", \"eventSource\": \"iam.amazonaws.com\", \"eventName\": \"AttachRolePolicy\", \"awsRegion\": \"us-east-1\", \"sourceIPAddress\": \"203.0.113.239\", \"userAgent\": \"APN/1.0 HashiCorp/1.0 Terraform/1.15.9 (+https://www.terraform.io) terraform-provider-aws/5.100.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go-v2/1.36.3 ua/2.1 os/linux lang/go#1.23.10 md/GOOS#linux md/GOARCH#amd64 api/iam#1.42.0 m/n\", \"requestParameters\": {\"roleName\": \"ops-admin\", \"policyArn\": \"arn:aws:iam::aws:policy/AdministratorAccess\"}, \"responseElements\": null, \"requestID\": \"a4aaad09-8de6-4aa9-914f-6b7fd38e6b58\", \"eventID\": \"0cf93648-10e3-4188-84a6-4ff60f05f3aa\", \"readOnly\": false, \"eventType\": \"AwsApiCall\", \"managementEvent\": true, \"recipientAccountId\": \"123456789012\", \"eventCategory\": \"Management\", \"tlsDetails\": {\"tlsVersion\": \"TLSv1.3\", \"cipherSuite\": \"TLS_AES_128_GCM_SHA256\", \"clientProvidedHostHeader\": \"iam.amazonaws.com\"}}"
+    },
+    {
+      "EventId": "77cf0754-8a5f-4e92-9c7c-a2b04319d685",
+      "EventName": "CreateAccessKey",
+      "ReadOnly": "false",
+      "AccessKeyId": "ASIA6D15CBAF0712197E",
+      "EventTime": 1796559786.0,
+      "EventSource": "iam.amazonaws.com",
+      "Username": "root",
+      "Resources": [
+        {
+          "ResourceType": "AWS::IAM::AccessKey",
+          "ResourceName": "AKIAD6072AD1567B6591"
+        },
+        {
+          "ResourceType": "AWS::IAM::User",
+          "ResourceName": "iamfinder-collector"
+        }
+      ],
+      "CloudTrailEvent": "{\"eventVersion\": \"1.11\", \"userIdentity\": {\"type\": \"Root\", \"principalId\": \"123456789012\", \"arn\": \"arn:aws:iam::123456789012:root\", \"accountId\": \"123456789012\", \"accessKeyId\": \"ASIA6D15CBAF0712197E\", \"userName\": \"REDACTED-1\", \"sessionContext\": {\"attributes\": {\"creationDate\": \"2026-12-06T12:07:05Z\", \"mfaAuthenticated\": \"true\"}}}, \"eventTime\": \"2026-12-06T12:23:06Z\", \"eventSource\": \"iam.amazonaws.com\", \"eventName\": \"CreateAccessKey\", \"awsRegion\": \"us-east-1\", \"sourceIPAddress\": \"203.0.113.239\", \"userAgent\": \"Mozilla/5.0 (X11; Linux x86_64; rv:161.0) Gecko/20100101 Firefox/161.0\", \"requestParameters\": {\"userName\": \"iamfinder-collector\"}, \"responseElements\": {\"accessKey\": {\"userName\": \"iamfinder-collector\", \"accessKeyId\": \"AKIAD6072AD1567B6591\", \"status\": \"Active\", \"createDate\": \"2026-12-06T12:23:06Z\"}}, \"requestID\": \"641968b1-c7b6-4b70-8661-d8b115f8a31c\", \"eventID\": \"77cf0754-8a5f-4e92-9c7c-a2b04319d685\", \"readOnly\": false, \"eventType\": \"AwsApiCall\", \"managementEvent\": true, \"recipientAccountId\": \"123456789012\", \"eventCategory\": \"Management\", \"tlsDetails\": {\"tlsVersion\": \"TLSv1.3\", \"cipherSuite\": \"TLS_AES_128_GCM_SHA256\", \"clientProvidedHostHeader\": \"iam.amazonaws.com\"}, \"sessionCredentialFromConsole\": \"true\"}"
+    },
+    {
+      "EventId": "cba91cbf-03e9-48fd-8c9a-d563acf7ffe7",
+      "EventName": "CreatePolicyVersion",
+      "ReadOnly": "false",
+      "AccessKeyId": "AKIAE7BFAF33736CFD78",
+      "EventTime": 1796561542.0,
+      "EventSource": "iam.amazonaws.com",
+      "Username": "REDACTED-2",
+      "Resources": [
+        {
+          "ResourceType": "AWS::IAM::Policy",
+          "ResourceName": "arn:aws:iam::123456789012:policy/dev-user-policy"
+        }
+      ],
+      "CloudTrailEvent": "{\"eventVersion\": \"1.11\", \"userIdentity\": {\"type\": \"IAMUser\", \"principalId\": \"AIDAB64F41D17B3356EB\", \"arn\": \"arn:aws:iam::123456789012:user/REDACTED-2\", \"accountId\": \"123456789012\", \"accessKeyId\": \"AKIAE7BFAF33736CFD78\", \"userName\": \"REDACTED-2\"}, \"eventTime\": \"2026-12-06T12:52:22Z\", \"eventSource\": \"iam.amazonaws.com\", \"eventName\": \"CreatePolicyVersion\", \"awsRegion\": \"us-east-1\", \"sourceIPAddress\": \"203.0.113.239\", \"userAgent\": \"aws-cli/1.46.1 md/Botocore#1.43.62 ua/2.1 os/linux#7.3.6-arch1-2 md/arch#x86_64 lang/python#3.14.10 md/pyimpl#CPython m/n,Z,b,D cfg/retry-mode#legacy botocore/1.43.62\", \"requestParameters\": {\"policyArn\": \"arn:aws:iam::123456789012:policy/dev-user-policy\", \"policyDocument\": \"{\\\"Version\\\":\\\"2012-10-17\\\",\\\"Statement\\\":[{\\\"Effect\\\":\\\"Allow\\\",\\\"Action\\\":\\\"*\\\",\\\"Resource\\\":\\\"*\\\"}]}\\n\", \"setAsDefault\": true}, \"responseElements\": {\"policyVersion\": {\"versionId\": \"v2\", \"isDefaultVersion\": true, \"createDate\": \"2026-12-06T12:52:22Z\"}}, \"requestID\": \"41b0e1ef-c985-4fcf-aa92-c8a1779f5a4b\", \"eventID\": \"cba91cbf-03e9-48fd-8c9a-d563acf7ffe7\", \"readOnly\": false, \"eventType\": \"AwsApiCall\", \"managementEvent\": true, \"recipientAccountId\": \"123456789012\", \"eventCategory\": \"Management\", \"tlsDetails\": {\"tlsVersion\": \"TLSv1.3\", \"cipherSuite\": \"TLS_AES_128_GCM_SHA256\", \"clientProvidedHostHeader\": \"iam.amazonaws.com\"}}"
+    },
+    {
+      "EventId": "0e1b4dca-72ef-4131-85f6-b7d608c6556d",
+      "EventName": "AttachRolePolicy",
+      "ReadOnly": "false",
+      "AccessKeyId": "AKIAE7BFAF33736CFD78",
+      "EventTime": 1796561580.0,
+      "EventSource": "iam.amazonaws.com",
+      "Username": "REDACTED-2",
+      "Resources": [
+        {
+          "ResourceType": "AWS::IAM::Policy",
+          "ResourceName": "arn:aws:iam::aws:policy/AdministratorAccess"
+        },
+        {
+          "ResourceType": "AWS::IAM::Role",
+          "ResourceName": "ci-role"
+        }
+      ],
+      "CloudTrailEvent": "{\"eventVersion\": \"1.11\", \"userIdentity\": {\"type\": \"IAMUser\", \"principalId\": \"AIDAB64F41D17B3356EB\", \"arn\": \"arn:aws:iam::123456789012:user/REDACTED-2\", \"accountId\": \"123456789012\", \"accessKeyId\": \"AKIAE7BFAF33736CFD78\", \"userName\": \"REDACTED-2\"}, \"eventTime\": \"2026-12-06T12:53:00Z\", \"eventSource\": \"iam.amazonaws.com\", \"eventName\": \"AttachRolePolicy\", \"awsRegion\": \"us-east-1\", \"sourceIPAddress\": \"203.0.113.239\", \"userAgent\": \"aws-cli/1.46.1 md/Botocore#1.43.62 ua/2.1 os/linux#7.3.6-arch1-2 md/arch#x86_64 lang/python#3.14.10 md/pyimpl#CPython m/b,n,Z,D cfg/retry-mode#legacy botocore/1.43.62\", \"requestParameters\": {\"roleName\": \"ci-role\", \"policyArn\": \"arn:aws:iam::aws:policy/AdministratorAccess\"}, \"responseElements\": null, \"requestID\": \"d6f90a21-9c97-4a33-90a8-5d8b001bcbdb\", \"eventID\": \"0e1b4dca-72ef-4131-85f6-b7d608c6556d\", \"readOnly\": false, \"eventType\": \"AwsApiCall\", \"managementEvent\": true, \"recipientAccountId\": \"123456789012\", \"eventCategory\": \"Management\", \"tlsDetails\": {\"tlsVersion\": \"TLSv1.3\", \"cipherSuite\": \"TLS_AES_128_GCM_SHA256\", \"clientProvidedHostHeader\": \"iam.amazonaws.com\"}}"
+    },
+    {
+      "EventId": "4aed678a-78cf-40ab-9f46-caaf044b422f",
+      "EventName": "AssumeRole",
+      "ReadOnly": "true",
+      "AccessKeyId": "AKIAE7BFAF33736CFD78",
+      "EventTime": 1796561606.0,
+      "EventSource": "sts.amazonaws.com",
+      "Username": "REDACTED-2",
+      "Resources": [
+        {
+          "ResourceType": "AWS::IAM::AccessKey",
+          "ResourceName": "ASIAEC97385411E1C71E"
+        },
+        {
+          "ResourceType": "AWS::STS::AssumedRole",
+          "ResourceName": "AROA447FA774258140B4:probe"
+        },
+        {
+          "ResourceType": "AWS::STS::AssumedRole",
+          "ResourceName": "arn:aws:sts::123456789012:assumed-role/ci-role/probe"
+        },
+        {
+          "ResourceType": "AWS::STS::AssumedRole",
+          "ResourceName": "probe"
+        },
+        {
+          "ResourceType": "AWS::IAM::Role",
+          "ResourceName": "arn:aws:iam::123456789012:role/ci-role"
+        }
+      ],
+      "CloudTrailEvent": "{\"eventVersion\": \"1.11\", \"userIdentity\": {\"type\": \"IAMUser\", \"principalId\": \"AIDAB64F41D17B3356EB\", \"arn\": \"arn:aws:iam::123456789012:user/REDACTED-2\", \"accountId\": \"123456789012\", \"accessKeyId\": \"AKIAE7BFAF33736CFD78\", \"userName\": \"REDACTED-2\"}, \"eventTime\": \"2026-12-06T12:53:26Z\", \"eventSource\": \"sts.amazonaws.com\", \"eventName\": \"AssumeRole\", \"awsRegion\": \"us-east-1\", \"sourceIPAddress\": \"203.0.113.239\", \"userAgent\": \"aws-cli/1.46.1 md/Botocore#1.43.62 ua/2.1 os/linux#7.3.6-arch1-2 md/arch#x86_64 lang/python#3.14.10 md/pyimpl#CPython m/D,n,b,Z cfg/retry-mode#legacy botocore/1.43.62\", \"requestParameters\": {\"roleArn\": \"arn:aws:iam::123456789012:role/ci-role\", \"roleSessionName\": \"probe\"}, \"responseElements\": {\"credentials\": {\"accessKeyId\": \"ASIAEC97385411E1C71E\", \"sessionToken\": \"REDACTED\", \"expiration\": \"2026-12-06T13:53:26Z\"}, \"assumedRoleUser\": {\"assumedRoleId\": \"AROA447FA774258140B4:probe\", \"arn\": \"arn:aws:sts::123456789012:assumed-role/ci-role/probe\"}, \"packedPolicySize\": 18, \"sessionTokenUtilization\": 18, \"sessionTokenSize\": 748}, \"additionalEventData\": {\"ExtendedRequestId\": \"MTp1cy1lYXN0LTE6UzoxNzk2NTYxNjA2NDQ2OlI6ejFVOFlPdTQ=\", \"RequestDetails\": {\"endpointType\": \"regional\", \"awsServingRegion\": \"us-east-1\"}}, \"requestID\": \"05e58e97-097b-482c-9201-759dd0d65540\", \"eventID\": \"4aed678a-78cf-40ab-9f46-caaf044b422f\", \"readOnly\": true, \"resources\": [{\"accountId\": \"123456789012\", \"type\": \"AWS::IAM::Role\", \"ARN\": \"arn:aws:iam::123456789012:role/ci-role\"}], \"eventType\": \"AwsApiCall\", \"managementEvent\": true, \"recipientAccountId\": \"123456789012\", \"eventCategory\": \"Management\", \"tlsDetails\": {\"tlsVersion\": \"TLSv1.3\", \"cipherSuite\": \"TLS_AES_128_GCM_SHA256\", \"clientProvidedHostHeader\": \"sts.us-east-1.amazonaws.com\", \"keyExchange\": \"X25519MLKEM768\"}}"
+    },
+    {
+      "EventId": "ddeff450-0905-4c23-b579-727542dc6f07",
+      "EventName": "UpdateAssumeRolePolicy",
+      "ReadOnly": "false",
+      "AccessKeyId": "AKIAE7BFAF33736CFD78",
+      "EventTime": 1796561678.0,
+      "EventSource": "iam.amazonaws.com",
+      "Username": "REDACTED-2",
+      "Resources": [
+        {
+          "ResourceType": "AWS::IAM::Role",
+          "ResourceName": "ci-role"
+        }
+      ],
+      "CloudTrailEvent": "{\"eventVersion\": \"1.11\", \"userIdentity\": {\"type\": \"IAMUser\", \"principalId\": \"AIDAB64F41D17B3356EB\", \"arn\": \"arn:aws:iam::123456789012:user/REDACTED-2\", \"accountId\": \"123456789012\", \"accessKeyId\": \"AKIAE7BFAF33736CFD78\", \"userName\": \"REDACTED-2\"}, \"eventTime\": \"2026-12-06T12:54:38Z\", \"eventSource\": \"iam.amazonaws.com\", \"eventName\": \"UpdateAssumeRolePolicy\", \"awsRegion\": \"us-east-1\", \"sourceIPAddress\": \"203.0.113.239\", \"userAgent\": \"aws-cli/1.46.1 md/Botocore#1.43.62 ua/2.1 os/linux#7.3.6-arch1-2 md/arch#x86_64 lang/python#3.14.10 md/pyimpl#CPython m/D,b,n,Z cfg/retry-mode#legacy botocore/1.43.62\", \"requestParameters\": {\"roleName\": \"ci-role\", \"policyDocument\": \"{\\n    \\\"Version\\\": \\\"2012-10-17\\\",\\n    \\\"Statement\\\": [\\n        {\\n            \\\"Effect\\\": \\\"Allow\\\",\\n            \\\"Principal\\\": {\\n                \\\"AWS\\\": \\\"arn:aws:iam::123456789012:root\\\"\\n            },\\n            \\\"Action\\\": \\\"sts:AssumeRole\\\"\\n        }\\n    ]\\n}\"}, \"responseElements\": null, \"requestID\": \"e385a357-fca2-46ac-8dca-a3779388d6ac\", \"eventID\": \"ddeff450-0905-4c23-b579-727542dc6f07\", \"readOnly\": false, \"eventType\": \"AwsApiCall\", \"managementEvent\": true, \"recipientAccountId\": \"123456789012\", \"eventCategory\": \"Management\", \"tlsDetails\": {\"tlsVersion\": \"TLSv1.3\", \"cipherSuite\": \"TLS_AES_128_GCM_SHA256\", \"clientProvidedHostHeader\": \"iam.amazonaws.com\"}}"
+    },
+    {
+      "EventId": "44b3b9cd-7f90-4a6d-a12f-61aa8b136bbb",
+      "EventName": "CreateAccessKey",
+      "ReadOnly": "false",
+      "AccessKeyId": "AKIAE7BFAF33736CFD78",
+      "EventTime": 1796561706.0,
+      "EventSource": "iam.amazonaws.com",
+      "Username": "REDACTED-2",
+      "Resources": [
+        {
+          "ResourceType": "AWS::IAM::AccessKey",
+          "ResourceName": "AKIA48935D0C1E140552"
+        },
+        {
+          "ResourceType": "AWS::IAM::User",
+          "ResourceName": "clean-reader"
+        }
+      ],
+      "CloudTrailEvent": "{\"eventVersion\": \"1.11\", \"userIdentity\": {\"type\": \"IAMUser\", \"principalId\": \"AIDAB64F41D17B3356EB\", \"arn\": \"arn:aws:iam::123456789012:user/REDACTED-2\", \"accountId\": \"123456789012\", \"accessKeyId\": \"AKIAE7BFAF33736CFD78\", \"userName\": \"REDACTED-2\"}, \"eventTime\": \"2026-12-06T12:55:06Z\", \"eventSource\": \"iam.amazonaws.com\", \"eventName\": \"CreateAccessKey\", \"awsRegion\": \"us-east-1\", \"sourceIPAddress\": \"203.0.113.239\", \"userAgent\": \"aws-cli/1.46.1 md/Botocore#1.43.62 ua/2.1 os/linux#7.3.6-arch1-2 md/arch#x86_64 lang/python#3.14.10 md/pyimpl#CPython m/b,n,Z,D cfg/retry-mode#legacy botocore/1.43.62\", \"requestParameters\": {\"userName\": \"clean-reader\"}, \"responseElements\": {\"accessKey\": {\"userName\": \"clean-reader\", \"accessKeyId\": \"AKIA48935D0C1E140552\", \"status\": \"Active\", \"createDate\": \"2026-12-06T12:55:06Z\"}}, \"requestID\": \"854faa4a-1826-4a65-994a-752b9454d702\", \"eventID\": \"44b3b9cd-7f90-4a6d-a12f-61aa8b136bbb\", \"readOnly\": false, \"eventType\": \"AwsApiCall\", \"managementEvent\": true, \"recipientAccountId\": \"123456789012\", \"eventCategory\": \"Management\", \"tlsDetails\": {\"tlsVersion\": \"TLSv1.3\", \"cipherSuite\": \"TLS_AES_128_GCM_SHA256\", \"clientProvidedHostHeader\": \"iam.amazonaws.com\"}}"
+    },
+    {
+      "EventId": "cbec93b1-5475-4f8d-90f6-d11e7aee3713",
+      "EventName": "RunInstances",
+      "ReadOnly": "false",
+      "AccessKeyId": "AKIAE7BFAF33736CFD78",
+      "EventTime": 1796561787.0,
+      "EventSource": "ec2.amazonaws.com",
+      "Username": "REDACTED-2",
+      "Resources": [
+        {
+          "ResourceType": "AWS::EC2::VPC",
+          "ResourceName": "vpc-0677c13b04bc697a9"
+        },
+        {
+          "ResourceType": "AWS::EC2::Ami",
+          "ResourceName": "ami-03131b864b200af53"
+        },
+        {
+          "ResourceType": "AWS::IAM::InstanceProfile",
+          "ResourceName": "AIPAE32A2C6B14FF959E"
+        },
+        {
+          "ResourceType": "AWS::IAM::InstanceProfile",
+          "ResourceName": "admin-ec2-profile"
+        },
+        {
+          "ResourceType": "AWS::IAM::InstanceProfile",
+          "ResourceName": "arn:aws:iam::123456789012:instance-profile/admin-ec2-profile"
+        },
+        {
+          "ResourceType": "AWS::EC2::NetworkInterface",
+          "ResourceName": "eni-099f3b855bb3faa4a"
+        },
+        {
+          "ResourceType": "AWS::EC2::Instance",
+          "ResourceName": "i-137c05084304c4d84"
+        },
+        {
+          "ResourceType": "AWS::EC2::SecurityGroup",
+          "ResourceName": "sg-0b38a786afe5c26f4"
+        },
+        {
+          "ResourceType": "AWS::EC2::SecurityGroup",
+          "ResourceName": "default"
+        },
+        {
+          "ResourceType": "AWS::EC2::Subnet",
+          "ResourceName": "subnet-0952a67a474613d33"
+        }
+      ],
+      "CloudTrailEvent": "{\"eventVersion\": \"1.11\", \"userIdentity\": {\"type\": \"IAMUser\", \"principalId\": \"AIDAB64F41D17B3356EB\", \"arn\": \"arn:aws:iam::123456789012:user/REDACTED-2\", \"accountId\": \"123456789012\", \"accessKeyId\": \"AKIAE7BFAF33736CFD78\", \"userName\": \"REDACTED-2\"}, \"eventTime\": \"2026-12-06T12:56:27Z\", \"eventSource\": \"ec2.amazonaws.com\", \"eventName\": \"RunInstances\", \"awsRegion\": \"us-east-1\", \"sourceIPAddress\": \"203.0.113.239\", \"userAgent\": \"aws-cli/1.46.1 md/Botocore#1.43.62 ua/2.1 os/linux#7.3.6-arch1-2 md/arch#x86_64 lang/python#3.14.10 md/pyimpl#CPython m/D,Z,b,n cfg/retry-mode#legacy botocore/1.43.62\", \"requestParameters\": {\"instancesSet\": {\"items\": [{\"imageId\": \"ami-03131b864b200af53\", \"minCount\": 1, \"maxCount\": 1}]}, \"instanceType\": \"t3.micro\", \"blockDeviceMapping\": {}, \"monitoring\": {\"enabled\": false}, \"disableApiTermination\": false, \"disableApiStop\": false, \"clientToken\": \"d010d65f-ba35-4511-b629-d2a585f32ab1\", \"iamInstanceProfile\": {\"name\": \"admin-ec2-profile\"}}, \"responseElements\": {\"requestId\": \"02c5b1e2-1caa-4615-bc8e-839eeb08a4b5\", \"reservationId\": \"r-0383df524e0f45682\", \"ownerId\": \"123456789012\", \"groupSet\": {}, \"instancesSet\": {\"items\": [{\"instanceId\": \"i-137c05084304c4d84\", \"imageId\": \"ami-03131b864b200af53\", \"bootMode\": \"uefi-preferred\", \"currentInstanceBootMode\": \"uefi\", \"instanceState\": {\"code\": 0, \"name\": \"pending\"}, \"privateDnsName\": \"ip-172-31-21-15.ec2.internal\", \"operator\": {\"managed\": false}, \"amiLaunchIndex\": 0, \"productCodes\": {}, \"instanceType\": \"t3.micro\", \"launchTime\": 1796561787000, \"placement\": {\"availabilityZone\": \"us-east-1c\", \"availabilityZoneId\": \"use1-az4\", \"tenancy\": \"default\"}, \"monitoring\": {\"state\": \"disabled\"}, \"subnetId\": \"subnet-0952a67a474613d33\", \"vpcId\": \"vpc-0677c13b04bc697a9\", \"privateIpAddress\": \"172.31.21.15\", \"stateReason\": {\"code\": \"pending\", \"message\": \"pending\"}, \"architecture\": \"x86_64\", \"rootDeviceType\": \"ebs\", \"rootDeviceName\": \"/dev/xvda\", \"blockDeviceMapping\": {}, \"virtualizationType\": \"hvm\", \"hypervisor\": \"xen\", \"clientToken\": \"d010d65f-ba35-4511-b629-d2a585f32ab1\", \"groupSet\": {\"items\": [{\"groupId\": \"sg-0b38a786afe5c26f4\", \"groupName\": \"default\"}]}, \"sourceDestCheck\": true, \"networkInterfaceSet\": {\"items\": [{\"networkInterfaceId\": \"eni-099f3b855bb3faa4a\", \"subnetId\": \"subnet-0952a67a474613d33\", \"vpcId\": \"vpc-0677c13b04bc697a9\", \"ownerId\": \"123456789012\", \"operator\": {\"managed\": false}, \"status\": \"in-use\", \"macAddress\": \"0a:ff:dd:96:cc:bd\", \"privateIpAddress\": \"172.31.21.15\", \"privateDnsName\": \"ip-172-31-21-15.ec2.internal\", \"sourceDestCheck\": true, \"interfaceType\": \"interface\", \"groupSet\": {\"items\": [{\"groupId\": \"sg-0b38a786afe5c26f4\", \"groupName\": \"default\"}]}, \"attachment\": {\"attachmentId\": \"eni-attach-099bdadd0e5116a40\", \"deviceIndex\": 0, \"networkCardIndex\": 0, \"status\": \"attaching\", \"attachTime\": 1796561787000, \"deleteOnTermination\": true}, \"privateIpAddressesSet\": {\"item\": [{\"privateIpAddress\": \"172.31.21.15\", \"privateDnsName\": \"ip-172-31-21-15.ec2.internal\", \"primary\": true}]}, \"ipv6AddressesSet\": {}, \"tagSet\": {}}]}, \"iamInstanceProfile\": {\"arn\": \"arn:aws:iam::123456789012:instance-profile/admin-ec2-profile\", \"id\": \"AIPAE32A2C6B14FF959E\"}, \"ebsOptimized\": false, \"enaSupport\": true, \"cpuOptions\": {\"coreCount\": 1, \"threadsPerCore\": 2}, \"capacityReservationSpecification\": {\"capacityReservationPreference\": \"open\"}, \"enclaveOptions\": {\"enabled\": false}, \"metadataOptions\": {\"state\": \"pending\", \"httpTokens\": \"required\", \"httpPutResponseHopLimit\": 2, \"httpEndpoint\": \"enabled\", \"httpProtocolIpv4\": \"enabled\", \"httpProtocolIpv6\": \"disabled\", \"instanceMetadataTags\": \"disabled\"}, \"maintenanceOptions\": {\"autoRecovery\": \"default\", \"rebootMigration\": \"default\"}, \"privateDnsNameOptions\": {\"hostnameType\": \"ip-name\", \"enableResourceNameDnsARecord\": false, \"enableResourceNameDnsAAAARecord\": false}}]}}, \"requestID\": \"02c5b1e2-1caa-4615-bc8e-839eeb08a4b5\", \"eventID\": \"cbec93b1-5475-4f8d-90f6-d11e7aee3713\", \"readOnly\": false, \"resources\": [{\"accountId\": \"123456789012\", \"type\": \"AWS::EC2::Instance\", \"ARN\": \"arn:aws:ec2:us-east-1:123456789012:instance/i-137c05084304c4d84\"}], \"eventType\": \"AwsApiCall\", \"managementEvent\": true, \"recipientAccountId\": \"123456789012\", \"eventCategory\": \"Management\", \"tlsDetails\": {\"tlsVersion\": \"TLSv1.3\", \"cipherSuite\": \"TLS_AES_128_GCM_SHA256\", \"clientProvidedHostHeader\": \"ec2.us-east-1.amazonaws.com\"}}"
+    },
+    {
+      "EventId": "e7aa3bfb-0ce6-46d1-b488-124be4cfd852",
+      "EventName": "CreatePolicyVersion",
+      "ReadOnly": "false",
+      "AccessKeyId": "AKIAE7BFAF33736CFD78",
+      "EventTime": 1796562485.0,
+      "EventSource": "iam.amazonaws.com",
+      "Username": "REDACTED-2",
+      "Resources": [
+        {
+          "ResourceType": "AWS::IAM::Policy",
+          "ResourceName": "arn:aws:iam::123456789012:policy/dev-user-policy"
+        }
+      ],
+      "CloudTrailEvent": "{\"eventVersion\": \"1.11\", \"userIdentity\": {\"type\": \"IAMUser\", \"principalId\": \"AIDAB64F41D17B3356EB\", \"arn\": \"arn:aws:iam::123456789012:user/REDACTED-2\", \"accountId\": \"123456789012\", \"accessKeyId\": \"AKIAE7BFAF33736CFD78\", \"userName\": \"REDACTED-2\"}, \"eventTime\": \"2026-12-06T13:08:05Z\", \"eventSource\": \"iam.amazonaws.com\", \"eventName\": \"CreatePolicyVersion\", \"awsRegion\": \"us-east-1\", \"sourceIPAddress\": \"203.0.113.239\", \"userAgent\": \"APN/1.0 HashiCorp/1.0 Terraform/1.15.9 (+https://www.terraform.io) terraform-provider-aws/5.100.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go-v2/1.36.3 ua/2.1 os/linux lang/go#1.23.10 md/GOOS#linux md/GOARCH#amd64 api/iam#1.42.0 m/n\", \"requestParameters\": {\"policyArn\": \"arn:aws:iam::123456789012:policy/dev-user-policy\", \"policyDocument\": \"{\\\"Statement\\\":[{\\\"Action\\\":[\\\"s3:ListAllMyBuckets\\\",\\\"iam:GetPolicy\\\",\\\"iam:GetPolicyVersion\\\",\\\"iam:ListPolicyVersions\\\"],\\\"Effect\\\":\\\"Allow\\\",\\\"Resource\\\":\\\"*\\\",\\\"Sid\\\":\\\"HarmlessReads\\\"},{\\\"Action\\\":[\\\"iam:CreatePolicyVersion\\\"],\\\"Effect\\\":\\\"Allow\\\",\\\"Resource\\\":\\\"arn:aws:iam::123456789012:policy/dev-user-policy\\\",\\\"Sid\\\":\\\"SeededFlawP1\\\"}],\\\"Version\\\":\\\"2012-10-17\\\"}\", \"setAsDefault\": true}, \"responseElements\": {\"policyVersion\": {\"versionId\": \"v3\", \"isDefaultVersion\": true, \"createDate\": \"2026-12-06T13:08:05Z\"}}, \"requestID\": \"5e133aa6-a2e9-4b95-b9ff-10286ae9a100\", \"eventID\": \"e7aa3bfb-0ce6-46d1-b488-124be4cfd852\", \"readOnly\": false, \"eventType\": \"AwsApiCall\", \"managementEvent\": true, \"recipientAccountId\": \"123456789012\", \"eventCategory\": \"Management\", \"tlsDetails\": {\"tlsVersion\": \"TLSv1.3\", \"cipherSuite\": \"TLS_AES_128_GCM_SHA256\", \"clientProvidedHostHeader\": \"iam.amazonaws.com\"}}"
+    },
+    {
+      "EventId": "cfcaaafd-d74f-48ca-8a7d-e345669867f8",
+      "EventName": "AttachUserPolicy",
+      "ReadOnly": "false",
+      "AccessKeyId": "AKIAE7BFAF33736CFD78",
+      "EventTime": 1796565220.0,
+      "EventSource": "iam.amazonaws.com",
+      "Username": "REDACTED-2",
+      "Resources": [
+        {
+          "ResourceType": "AWS::IAM::User",
+          "ResourceName": "clean-reader"
+        },
+        {
+          "ResourceType": "AWS::IAM::Policy",
+          "ResourceName": "arn:aws:iam::aws:policy/AdministratorAccess"
+        }
+      ],
+      "CloudTrailEvent": "{\"eventVersion\": \"1.11\", \"userIdentity\": {\"type\": \"IAMUser\", \"principalId\": \"AIDAB64F41D17B3356EB\", \"arn\": \"arn:aws:iam::123456789012:user/REDACTED-2\", \"accountId\": \"123456789012\", \"accessKeyId\": \"AKIAE7BFAF33736CFD78\", \"userName\": \"REDACTED-2\"}, \"eventTime\": \"2026-12-06T13:53:40Z\", \"eventSource\": \"iam.amazonaws.com\", \"eventName\": \"AttachUserPolicy\", \"awsRegion\": \"us-east-1\", \"sourceIPAddress\": \"203.0.113.239\", \"userAgent\": \"aws-cli/1.46.1 md/Botocore#1.43.62 ua/2.1 os/linux#7.3.6-arch1-2 md/arch#x86_64 lang/python#3.14.10 md/pyimpl#CPython m/Z,D,n,b cfg/retry-mode#legacy botocore/1.43.62\", \"requestParameters\": {\"userName\": \"clean-reader\", \"policyArn\": \"arn:aws:iam::aws:policy/AdministratorAccess\"}, \"responseElements\": null, \"requestID\": \"6d776897-1e57-4398-8e89-415347824107\", \"eventID\": \"cfcaaafd-d74f-48ca-8a7d-e345669867f8\", \"readOnly\": false, \"eventType\": \"AwsApiCall\", \"managementEvent\": true, \"recipientAccountId\": \"123456789012\", \"eventCategory\": \"Management\", \"tlsDetails\": {\"tlsVersion\": \"TLSv1.3\", \"cipherSuite\": \"TLS_AES_128_GCM_SHA256\", \"clientProvidedHostHeader\": \"iam.amazonaws.com\"}}"
+    },
+    {
+      "EventId": "cd4c3174-b589-43a3-bf1f-82807af9766c",
+      "EventName": "AttachGroupPolicy",
+      "ReadOnly": "false",
+      "AccessKeyId": "AKIAE7BFAF33736CFD78",
+      "EventTime": 1796565224.0,
+      "EventSource": "iam.amazonaws.com",
+      "Username": "REDACTED-2",
+      "Resources": [
+        {
+          "ResourceType": "AWS::IAM::Policy",
+          "ResourceName": "arn:aws:iam::aws:policy/AdministratorAccess"
+        },
+        {
+          "ResourceType": "AWS::IAM::Group",
+          "ResourceName": "chat-readers"
+        }
+      ],
+      "CloudTrailEvent": "{\"eventVersion\": \"1.11\", \"userIdentity\": {\"type\": \"IAMUser\", \"principalId\": \"AIDAB64F41D17B3356EB\", \"arn\": \"arn:aws:iam::123456789012:user/REDACTED-2\", \"accountId\": \"123456789012\", \"accessKeyId\": \"AKIAE7BFAF33736CFD78\", \"userName\": \"REDACTED-2\"}, \"eventTime\": \"2026-12-06T13:53:44Z\", \"eventSource\": \"iam.amazonaws.com\", \"eventName\": \"AttachGroupPolicy\", \"awsRegion\": \"us-east-1\", \"sourceIPAddress\": \"203.0.113.239\", \"userAgent\": \"aws-cli/1.46.1 md/Botocore#1.43.62 ua/2.1 os/linux#7.3.6-arch1-2 md/arch#x86_64 lang/python#3.14.10 md/pyimpl#CPython m/Z,n,b,D cfg/retry-mode#legacy botocore/1.43.62\", \"requestParameters\": {\"groupName\": \"chat-readers\", \"policyArn\": \"arn:aws:iam::aws:policy/AdministratorAccess\"}, \"responseElements\": null, \"requestID\": \"0d107449-5277-451a-8b0a-6d5bd6fc9141\", \"eventID\": \"cd4c3174-b589-43a3-bf1f-82807af9766c\", \"readOnly\": false, \"eventType\": \"AwsApiCall\", \"managementEvent\": true, \"recipientAccountId\": \"123456789012\", \"eventCategory\": \"Management\", \"tlsDetails\": {\"tlsVersion\": \"TLSv1.3\", \"cipherSuite\": \"TLS_AES_128_GCM_SHA256\", \"clientProvidedHostHeader\": \"iam.amazonaws.com\"}}"
+    },
+    {
+      "EventId": "d3df6efd-f5e7-4894-846e-b54e558c824c",
+      "EventName": "AddUserToGroup",
+      "ReadOnly": "false",
+      "AccessKeyId": "AKIAE7BFAF33736CFD78",
+      "EventTime": 1796565250.0,
+      "EventSource": "iam.amazonaws.com",
+      "Username": "REDACTED-2",
+      "Resources": [
+        {
+          "ResourceType": "AWS::IAM::User",
+          "ResourceName": "dev-user"
+        },
+        {
+          "ResourceType": "AWS::IAM::Group",
+          "ResourceName": "tmp-capture-group"
+        }
+      ],
+      "CloudTrailEvent": "{\"eventVersion\": \"1.11\", \"userIdentity\": {\"type\": \"IAMUser\", \"principalId\": \"AIDAB64F41D17B3356EB\", \"arn\": \"arn:aws:iam::123456789012:user/REDACTED-2\", \"accountId\": \"123456789012\", \"accessKeyId\": \"AKIAE7BFAF33736CFD78\", \"userName\": \"REDACTED-2\"}, \"eventTime\": \"2026-12-06T13:54:10Z\", \"eventSource\": \"iam.amazonaws.com\", \"eventName\": \"AddUserToGroup\", \"awsRegion\": \"us-east-1\", \"sourceIPAddress\": \"203.0.113.239\", \"userAgent\": \"aws-cli/1.46.1 md/Botocore#1.43.62 ua/2.1 os/linux#7.3.6-arch1-2 md/arch#x86_64 lang/python#3.14.10 md/pyimpl#CPython m/n,b,D,Z cfg/retry-mode#legacy botocore/1.43.62\", \"requestParameters\": {\"groupName\": \"tmp-capture-group\", \"userName\": \"dev-user\"}, \"responseElements\": null, \"requestID\": \"0ab91cc9-ae5d-4584-a1b5-32c6cd868d55\", \"eventID\": \"d3df6efd-f5e7-4894-846e-b54e558c824c\", \"readOnly\": false, \"eventType\": \"AwsApiCall\", \"managementEvent\": true, \"recipientAccountId\": \"123456789012\", \"eventCategory\": \"Management\", \"tlsDetails\": {\"tlsVersion\": \"TLSv1.3\", \"cipherSuite\": \"TLS_AES_128_GCM_SHA256\", \"clientProvidedHostHeader\": \"iam.amazonaws.com\"}}"
+    },
+    {
+      "EventId": "6b956d38-b119-46bb-85d4-71a9479a71b3",
+      "EventName": "AssumeRole",
+      "ReadOnly": "true",
+      "AccessKeyId": "AKIAE7BFAF33736CFD78",
+      "EventTime": 1796565358.0,
+      "EventSource": "sts.amazonaws.com",
+      "Username": "REDACTED-2",
+      "Resources": [
+        {
+          "ResourceType": "AWS::IAM::AccessKey",
+          "ResourceName": "ASIAC8EFFB0B40429F13"
+        },
+        {
+          "ResourceType": "AWS::STS::AssumedRole",
+          "ResourceName": "hop1"
+        },
+        {
+          "ResourceType": "AWS::STS::AssumedRole",
+          "ResourceName": "AROA0DBD180F4DBCB59F:hop1"
+        },
+        {
+          "ResourceType": "AWS::STS::AssumedRole",
+          "ResourceName": "arn:aws:sts::123456789012:assumed-role/app-deployer/hop1"
+        },
+        {
+          "ResourceType": "AWS::IAM::Role",
+          "ResourceName": "arn:aws:iam::123456789012:role/app-deployer"
+        }
+      ],
+      "CloudTrailEvent": "{\"eventVersion\": \"1.11\", \"userIdentity\": {\"type\": \"IAMUser\", \"principalId\": \"AIDAB64F41D17B3356EB\", \"arn\": \"arn:aws:iam::123456789012:user/REDACTED-2\", \"accountId\": \"123456789012\", \"accessKeyId\": \"AKIAE7BFAF33736CFD78\", \"userName\": \"REDACTED-2\"}, \"eventTime\": \"2026-12-06T13:55:58Z\", \"eventSource\": \"sts.amazonaws.com\", \"eventName\": \"AssumeRole\", \"awsRegion\": \"us-east-1\", \"sourceIPAddress\": \"203.0.113.239\", \"userAgent\": \"aws-cli/1.46.1 md/Botocore#1.43.62 ua/2.1 os/linux#7.3.6-arch1-2 md/arch#x86_64 lang/python#3.14.10 md/pyimpl#CPython m/Z,D,b,n cfg/retry-mode#legacy botocore/1.43.62\", \"requestParameters\": {\"roleArn\": \"arn:aws:iam::123456789012:role/app-deployer\", \"roleSessionName\": \"hop1\"}, \"responseElements\": {\"credentials\": {\"accessKeyId\": \"ASIAC8EFFB0B40429F13\", \"sessionToken\": \"REDACTED\", \"expiration\": \"2026-12-06T14:55:58Z\"}, \"assumedRoleUser\": {\"assumedRoleId\": \"AROA0DBD180F4DBCB59F:hop1\", \"arn\": \"arn:aws:sts::123456789012:assumed-role/app-deployer/hop1\"}, \"packedPolicySize\": 18, \"sessionTokenUtilization\": 18, \"sessionTokenSize\": 744}, \"additionalEventData\": {\"ExtendedRequestId\": \"MTp1cy1lYXN0LTE6UzoxNzk2NTY1MzU4MjgzOlI6M0lweDJSVWs=\", \"RequestDetails\": {\"awsServingRegion\": \"us-east-1\", \"endpointType\": \"regional\"}}, \"requestID\": \"153d9af9-9c69-4af1-b059-3e486b34f260\", \"eventID\": \"6b956d38-b119-46bb-85d4-71a9479a71b3\", \"readOnly\": true, \"resources\": [{\"accountId\": \"123456789012\", \"type\": \"AWS::IAM::Role\", \"ARN\": \"arn:aws:iam::123456789012:role/app-deployer\"}], \"eventType\": \"AwsApiCall\", \"managementEvent\": true, \"recipientAccountId\": \"123456789012\", \"eventCategory\": \"Management\", \"tlsDetails\": {\"tlsVersion\": \"TLSv1.3\", \"cipherSuite\": \"TLS_AES_128_GCM_SHA256\", \"clientProvidedHostHeader\": \"sts.us-east-1.amazonaws.com\", \"keyExchange\": \"X25519MLKEM768\"}}"
+    },
+    {
+      "EventId": "6e98be3d-b29b-4046-b1d7-4bcfa6cb2715",
+      "EventName": "AssumeRole",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAC8EFFB0B40429F13",
+      "EventTime": 1796565399.0,
+      "EventSource": "sts.amazonaws.com",
+      "Username": "hop1",
+      "Resources": [
+        {
+          "ResourceType": "AWS::IAM::AccessKey",
+          "ResourceName": "ASIA975CF39DB497AA65"
+        },
+        {
+          "ResourceType": "AWS::STS::AssumedRole",
+          "ResourceName": "arn:aws:sts::123456789012:assumed-role/ci-role/hop2"
+        },
+        {
+          "ResourceType": "AWS::STS::AssumedRole",
+          "ResourceName": "hop2"
+        },
+        {
+          "ResourceType": "AWS::STS::AssumedRole",
+          "ResourceName": "AROA447FA774258140B4:hop2"
+        },
+        {
+          "ResourceType": "AWS::IAM::Role",
+          "ResourceName": "arn:aws:iam::123456789012:role/ci-role"
+        }
+      ],
+      "CloudTrailEvent": "{\"eventVersion\": \"1.11\", \"userIdentity\": {\"type\": \"AssumedRole\", \"principalId\": \"AROA0DBD180F4DBCB59F:hop1\", \"arn\": \"arn:aws:sts::123456789012:assumed-role/app-deployer/hop1\", \"accountId\": \"123456789012\", \"accessKeyId\": \"ASIAC8EFFB0B40429F13\", \"sessionContext\": {\"sessionIssuer\": {\"type\": \"Role\", \"principalId\": \"AROA0DBD180F4DBCB59F\", \"arn\": \"arn:aws:iam::123456789012:role/app-deployer\", \"accountId\": \"123456789012\", \"userName\": \"app-deployer\"}, \"attributes\": {\"creationDate\": \"2026-12-06T13:55:58Z\", \"mfaAuthenticated\": \"false\"}}}, \"eventTime\": \"2026-12-06T13:56:39Z\", \"eventSource\": \"sts.amazonaws.com\", \"eventName\": \"AssumeRole\", \"awsRegion\": \"us-east-1\", \"sourceIPAddress\": \"203.0.113.239\", \"userAgent\": \"aws-cli/1.46.1 md/Botocore#1.43.62 ua/2.1 os/linux#7.3.6-arch1-2 md/arch#x86_64 lang/python#3.14.10 md/pyimpl#CPython m/b,D,g,Z cfg/retry-mode#legacy botocore/1.43.62\", \"requestParameters\": {\"roleArn\": \"arn:aws:iam::123456789012:role/ci-role\", \"roleSessionName\": \"hop2\"}, \"responseElements\": {\"credentials\": {\"accessKeyId\": \"ASIA975CF39DB497AA65\", \"sessionToken\": \"REDACTED\", \"expiration\": \"2026-12-06T14:56:39Z\"}, \"assumedRoleUser\": {\"assumedRoleId\": \"AROA447FA774258140B4:hop2\", \"arn\": \"arn:aws:sts::123456789012:assumed-role/ci-role/hop2\"}, \"packedPolicySize\": 8, \"sessionTokenUtilization\": 8, \"sessionTokenSize\": 344}, \"additionalEventData\": {\"ExtendedRequestId\": \"MTp1cy1lYXN0LTE6UzoxNzk2NTY1Mzk5NDQ5Okc6d0xKdkVHa3U=\", \"RequestDetails\": {\"endpointType\": \"global\", \"awsServingRegion\": \"us-east-1\"}}, \"requestID\": \"5427bbaf-0700-4df8-be8f-3278dceebcd1\", \"eventID\": \"6e98be3d-b29b-4046-b1d7-4bcfa6cb2715\", \"readOnly\": true, \"resources\": [{\"accountId\": \"123456789012\", \"type\": \"AWS::IAM::Role\", \"ARN\": \"arn:aws:iam::123456789012:role/ci-role\"}], \"eventType\": \"AwsApiCall\", \"managementEvent\": true, \"recipientAccountId\": \"123456789012\", \"eventCategory\": \"Management\", \"tlsDetails\": {\"tlsVersion\": \"TLSv1.3\", \"cipherSuite\": \"TLS_AES_128_GCM_SHA256\", \"clientProvidedHostHeader\": \"sts.amazonaws.com\", \"keyExchange\": \"X25519MLKEM768\"}}"
+    },
+    {
+      "EventId": "ecd120c9-34f3-438c-81fd-aafeb3af40db",
+      "EventName": "CreateFunction20150331",
+      "ReadOnly": "false",
+      "AccessKeyId": "AKIAE7BFAF33736CFD78",
+      "EventTime": 1796565539.0,
+      "EventSource": "lambda.amazonaws.com",
+      "Username": "REDACTED-2",
+      "Resources": [
+        {
+          "ResourceType": "AWS::Lambda::Function",
+          "ResourceName": "tmp-capture-fn"
+        }
+      ],
+      "CloudTrailEvent": "{\"eventVersion\": \"1.11\", \"userIdentity\": {\"type\": \"IAMUser\", \"principalId\": \"AIDAB64F41D17B3356EB\", \"arn\": \"arn:aws:iam::123456789012:user/REDACTED-2\", \"accountId\": \"123456789012\", \"accessKeyId\": \"AKIAE7BFAF33736CFD78\", \"userName\": \"REDACTED-2\"}, \"eventTime\": \"2026-12-06T13:58:59Z\", \"eventSource\": \"lambda.amazonaws.com\", \"eventName\": \"CreateFunction20150331\", \"awsRegion\": \"us-east-1\", \"sourceIPAddress\": \"203.0.113.239\", \"userAgent\": \"aws-cli/1.46.1 md/Botocore#1.43.62 ua/2.1 os/linux#7.3.6-arch1-2 md/arch#x86_64 lang/python#3.14.10 md/pyimpl#CPython m/b,n,D,Z cfg/retry-mode#legacy botocore/1.43.62\", \"requestParameters\": {\"functionName\": \"tmp-capture-fn\", \"runtime\": \"python3.12\", \"role\": \"arn:aws:iam::123456789012:role/tmp-lambda-role\", \"handler\": \"index.handler\", \"code\": {}, \"publish\": false, \"environment\": {}}, \"responseElements\": {\"functionName\": \"tmp-capture-fn\", \"functionArn\": \"arn:aws:lambda:us-east-1:123456789012:function:tmp-capture-fn\", \"runtime\": \"python3.12\", \"role\": \"arn:aws:iam::123456789012:role/tmp-lambda-role\", \"handler\": \"index.handler\", \"codeSize\": 146, \"description\": \"\", \"timeout\": 3, \"memorySize\": 128, \"lastModified\": \"2026-12-06T13:58:59.733+0000\", \"codeSha256\": \"KV8yOdW20eyirxJvVxRLzalV9xKgb6uolzNAxCjuYW0=\", \"version\": \"$LATEST\", \"environment\": {}, \"tracingConfig\": {\"mode\": \"PassThrough\"}, \"revisionId\": \"5422b895-4d2f-4fed-a295-b1beb20306ff\", \"state\": \"Pending\", \"stateReason\": \"The function is being created.\", \"stateReasonCode\": \"Creating\", \"packageType\": \"Zip\", \"architectures\": [\"x86_64\"], \"ephemeralStorage\": {\"size\": 512}, \"snapStart\": {\"applyOn\": \"None\", \"optimizationStatus\": \"Off\"}, \"runtimeVersionConfig\": {\"runtimeVersionArn\": \"arn:aws:lambda:us-east-1::runtime:9d15a516fef11563a8c452bd8d3fe5a5a120b73013e74783e925235557467534\"}, \"loggingConfig\": {\"logFormat\": \"Text\", \"logGroup\": \"/aws/lambda/tmp-capture-fn\"}}, \"requestID\": \"9b4ddb57-513d-4999-82d8-ed352a333531\", \"eventID\": \"ecd120c9-34f3-438c-81fd-aafeb3af40db\", \"readOnly\": false, \"resources\": [{\"accountId\": \"123456789012\", \"type\": \"AWS::Lambda::Function\", \"ARN\": \"arn:aws:lambda:us-east-1:123456789012:function:tmp-capture-fn\"}], \"eventType\": \"AwsApiCall\", \"managementEvent\": true, \"recipientAccountId\": \"123456789012\", \"eventCategory\": \"Management\", \"tlsDetails\": {\"tlsVersion\": \"TLSv1.3\", \"cipherSuite\": \"TLS_AES_128_GCM_SHA256\", \"clientProvidedHostHeader\": \"lambda.us-east-1.amazonaws.com\"}}"
+    }
+  ]
+}
